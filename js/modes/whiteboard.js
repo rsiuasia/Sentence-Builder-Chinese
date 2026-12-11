@@ -1,6 +1,7 @@
 /* =====================================================================
    Mode 3 — 🎨 故事白板 (Story Whiteboard): totally free play.
-   No grading, no hints, no stars. Tiles snap onto notebook lines.
+   Free play; 🏆 打分數 gives a 0–100 score with tips (js/score.js) only
+   when asked. Tiles snap onto notebook lines.
    Words come from the shared word bank (unlocked levels), by role.
    Params: { placeWord: id }  → put that word on the next empty line
            { storyId: id }    → keep editing a saved story
@@ -39,6 +40,7 @@
       tool('🎲', '給我點子', idea, 'butter'),
       tool('↩️', '還原', undo, 'lavender'),
       tool('🧽', '擦掉', clearAsk, 'rose'),
+      tool('🏆', '打分數', scoreStory, 'mint'),
       tool('💾', '存起來', saveStory, 'sage'),
       tool('📸', '拍照', photo, 'peach'));
 
@@ -222,14 +224,31 @@
     });
   }
 
+  function boardWords() { return st.board.map(function (l) { return l.map(function (id) { return WordBank.get(id); }).filter(Boolean); }); }
+
+  // 🏆 score the story and suggest what to improve
+  function scoreStory() {
+    if (isEmpty()) { Speech.sayNow('白板上還沒有字喔！'); return; }
+    var r = Score.story(boardWords());
+    st.lastScore = r.score;
+    var ov = h('div', { class: 'overlay' });
+    var ok = h('button', { class: 'btn big sage' }, '✅ 好了');
+    ok.onclick = function () { Speech.stop(); ov.remove(); };
+    ov.appendChild(h('div', { class: 'dialog score-dialog' }, h('h2', null, '📝 故事分數'), Score.panel(r), h('div', { class: 'row' }, ok)));
+    document.body.appendChild(ov);
+    if (r.score >= 85) UI.celebrate(false); else Sound.xylo();
+    Score.say(r);
+  }
+
   function saveStory() {
     if (isEmpty()) { Speech.sayNow('白板上還沒有字喔！'); return; }
     var lines = st.board.filter(function (l, i) { return true; });
     var text = lines.map(function (l) { return l.map(function (id) { return WordBank.get(id).zh; }).join(''); }).filter(Boolean).join('\n');
     var book = Store.book();
     var existing = st.storyId && book.filter(function (e) { return e.id === st.storyId; })[0];
-    if (existing) { existing.lines = lines; existing.text = text; existing.date = new Date().toISOString(); Store.set('book', book); }
-    else Store.addToBook({ type: 'story', lines: lines, text: text });
+    var score = Score.story(boardWords()).score;
+    if (existing) { existing.lines = lines; existing.text = text; existing.score = score; existing.date = new Date().toISOString(); Store.set('book', book); }
+    else Store.addToBook({ type: 'story', lines: lines, text: text, score: score });
     UI.celebrate(false);
     Speech.sayNow('存起來了！');
     // start a fresh board

@@ -1,7 +1,7 @@
 /* 自由造句 */
 .fb-top { display: flex; align-items: center; justify-content: center; gap: 16px; }
 .fb-scene {
-  width: min(520px, 62vw); height: min(25vh, 230px); border-radius: var(--radius-l); overflow: hidden;
+  height: min(25vh, 230px); aspect-ratio: 16 / 10; max-width: 62vw; border-radius: var(--radius-l); overflow: hidden;
   border: 4px solid #fff; box-shadow: var(--shadow-soft);
 }
 .fb-scene svg { width: 100%; height: 100%; display: block; }

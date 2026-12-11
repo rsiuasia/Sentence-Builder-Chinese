@@ -2,8 +2,8 @@
    Mode 4 — 📚 單字卡 (Word Cards): the vocabulary inventory.
    Browse by role tab, topic chip and level; open a card to hear the word
    in Chinese / English / Japanese and an example sentence.
-   Levels unlock by opening most cards of a level (CONFIG.cardsUnlockShare);
-   a parent can long-press the level stars for 2 seconds to unlock all.
+   Every card is open; the level buttons (全部 / ⭐…⭐⭐⭐⭐) only filter.
+   Cards not opened yet show ✨新.
    ===================================================================== */
 (function () {
   var h = UI.h, ROLE = UI.ROLE;
@@ -17,7 +17,7 @@
     { lang: 'en', flag: '🇺🇸', label: 'English', cls: 'en', text: function (w) { return w.en; } },
     { lang: 'ja', flag: '🇯🇵', label: '日本語', cls: 'ja', text: function (w) { return w.ja; } }
   ];
-  var st = { tab: 'who', topic: null, level: 1 };
+  var st = { tab: 'who', topic: null, level: 0 };   // level 0 = all levels
 
   function opened() { return Store.get('opened', {}); }
   function favs() { return Store.get('favs', {}); }
@@ -26,7 +26,7 @@
   function list() {
     if (st.tab === 'fav') { var f = favs(); return WordBank.all().filter(function (w) { return f[w.id] && WordBank.unlocked(w); }); }
     return WordBank.all().filter(function (w) {
-      return w.role === st.tab && w.level === st.level && (!st.topic || w.topic === st.topic) && w.role !== 'end';
+      return w.role === st.tab && (!st.level || w.level === st.level) && (!st.topic || w.topic === st.topic) && w.role !== 'end';
     });
   }
 
@@ -34,7 +34,6 @@
   function browse(screen) {
     App.setBack(null);
     st.screen = screen;
-    if (st.level > Store.vocabLevel()) st.level = 1;
     screen.innerHTML = '';
     screen.appendChild(h('div', { class: 'screen-title' }, '📚 單字卡'));
 
@@ -48,25 +47,20 @@
     });
     screen.appendChild(tabs);
 
-    // level picker (stars) + topic chips
-    var levels = h('div', { class: 'cd-levels', title: '家長：長按兩秒解鎖全部' });
-    for (var lv = 1; lv <= 4; lv++) (function (lv) {
-      var locked = lv > Store.vocabLevel();
-      var b = h('button', { class: 'cd-level' + (st.level === lv ? ' active' : '') + (locked ? ' locked' : '') }, locked ? '🔒' : '⭐'.repeat(lv));
+    // level filter (all cards are open: 全部 or one level) + topic chips
+    var levels = h('div', { class: 'cd-levels' });
+    for (var lv = 0; lv <= 4; lv++) (function (lv) {
+      var b = h('button', { class: 'cd-level' + (st.level === lv ? ' active' : '') }, lv ? '⭐'.repeat(lv) : '全部');
       b.onclick = function () {
-        if (locked) { UI.hint('多看看卡片，就會打開喔！'); return; }
-        st.level = lv; st.topic = null; Speech.sayNow('第' + '一二三四'.charAt(lv - 1) + '級'); browse(screen);
+        st.level = lv; st.topic = null; Speech.sayNow(lv ? '第' + '一二三四'.charAt(lv - 1) + '級' : '全部'); browse(screen);
       };
       levels.appendChild(b);
     })(lv);
-    UI.longPress(levels, 2000, function () {
-      Store.setVocabLevel(4); UI.celebrate(false); Speech.sayNow('全部打開了！'); browse(screen);
-    });
 
     var chips = h('div', { class: 'cd-chips' });
     if (st.tab !== 'fav') {
       var topics = [];
-      WordBank.all().forEach(function (w) { if (w.role === st.tab && w.level === st.level && topics.indexOf(w.topic) < 0) topics.push(w.topic); });
+      WordBank.all().forEach(function (w) { if (w.role === st.tab && (!st.level || w.level === st.level) && topics.indexOf(w.topic) < 0) topics.push(w.topic); });
       if (topics.length > 1) {
         chips.appendChild(chip('🌈', '全部', null));
         topics.forEach(function (t) { chips.appendChild(chip(WordBank.topic(t).emoji, t, t)); });
@@ -183,15 +177,6 @@
     var op = opened();
     if (op[w.id]) return;
     op[w.id] = 1; Store.set('opened', op);
-    // unlock the next level when most cards of this level were opened
-    var lv = w.level, cur = Store.vocabLevel();
-    if (lv !== cur || cur >= 4) return;
-    var inLevel = WordBank.all().filter(function (x) { return x.level === lv; });
-    var seen = inLevel.filter(function (x) { return op[x.id]; }).length;
-    if (seen / inLevel.length >= CONFIG.cardsUnlockShare) {
-      Store.setVocabLevel(lv + 1);
-      App.later(function () { UI.celebrate(true); Speech.sayNow('新的單字打開了！'); }, 900);
-    }
   }
 
   App.register('cards', { enter: function (screen) { browse(screen); } });

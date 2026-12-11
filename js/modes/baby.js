@@ -92,10 +92,33 @@
     return b;
   };
 
+  // Big language switch at the top centre of the 寶寶區 main page:
+  // three flag buttons, the chosen one highlighted. A plain tap changes it.
+  Baby.langBar = function (screen) {
+    var bar = h('div', { class: 'baby-langbar', role: 'group', 'aria-label': '寶寶區語言' });
+    [['zh', '🇹🇼', '中文'], ['en', '🇺🇸', 'English'], ['ja', '🇯🇵', '日本語']].forEach(function (x) {
+      var b = h('button', { class: 'baby-langbtn', 'data-lang': x[0], 'aria-label': x[2] },
+        h('span', { class: 'bl-flag' }, x[1]), h('span', { class: 'bl-name' }, x[2]));
+      b.onclick = function () {
+        Sound.tap(); UI.anim(b, 'hop');
+        Baby.setLang(x[0]); mark();
+        if (!Speech.has(x[0])) UI.hint('這台裝置沒有這個語言的聲音，會先用中文', false);
+        else Baby.say({ zh: '中文', en: 'English', ja: 'にほんご' });
+      };
+      bar.appendChild(b);
+    });
+    function mark() {
+      [].forEach.call(bar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === Baby.lang()); });
+    }
+    mark();
+    screen.appendChild(bar);
+    return bar;
+  };
+
   App.register('baby', {
     baby: true,
     enter: function (screen) {
-      var grid = h('div', { class: 'baby-grid' });
+      var grid = h('div', { class: 'baby-grid has-lang' });
       GAMES.forEach(function (g) {
         var c = h('button', { class: 'baby-card', style: { '--bc': g.color } }, h('span', null, g.icon));
         c.onclick = function () {
@@ -105,8 +128,8 @@
         };
         grid.appendChild(c);
       });
+      Baby.langBar(screen);
       screen.appendChild(grid);
-      Baby.langButton(screen);
     }
   });
 })();

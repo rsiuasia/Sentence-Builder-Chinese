@@ -1,9 +1,12 @@
 /* 看圖排句子 */
-.level-list { flex: 1; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; }
-.level-btn { width: min(640px, 90vw); justify-content: flex-start; gap: 22px; }
+.level-list {
+  flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 14px; justify-content: center; align-content: center;
+  overflow-y: auto; padding: 4px 8px 12px;
+}
+.level-btn { width: 100%; justify-content: flex-start; gap: 18px; min-height: 84px; padding: 10px 22px; }
 .level-btn.locked { filter: grayscale(.7); opacity: .6; }
-.lv-stars { min-width: 150px; font-size: 26px; text-align: left; }
-.lv-name { font-size: 32px; }
+.lv-stars { min-width: 96px; font-size: 24px; text-align: left; opacity: .8; }
+.lv-name { font-size: 26px; text-align: left; }
 
 .round-dots { display: flex; gap: 10px; justify-content: center; margin: -4px 0 8px; }
 .round-dots .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--paper-deep); border: 2px solid rgba(91,70,54,.2); }
@@ -12,7 +15,7 @@
 
 .pic-top { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .pic-scene {
-  position: relative; width: min(560px, 70vw); height: min(30vh, 260px); border-radius: var(--radius-l);
+  position: relative; height: min(30vh, 260px); aspect-ratio: 16 / 10; max-width: 70vw; border-radius: var(--radius-l);
   overflow: hidden; border: 4px solid #fff; box-shadow: var(--shadow-soft);
 }
 .pic-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -35,11 +38,11 @@
 .slot.role-what { --c: var(--role-what); --cd: var(--role-what-deep); }
 .slot.role-where { --c: var(--role-where); --cd: var(--role-where-deep); }
 .slot.role-when { --c: var(--role-when); --cd: var(--role-when-deep); }
+.slot.role-how { --c: var(--role-how); --cd: var(--role-how-deep); }
+.slot.role-next { --c: var(--role-next); --cd: var(--role-next-deep); }
 .slot.role-end { --c: var(--role-end); --cd: var(--role-end-deep); min-width: var(--tile-h); }
 .slot.neutral { --c: #E8E2D8; --cd: #9A8F82; }
 .slot.filled { border-style: solid; border-color: transparent; background: transparent; }
-.slot-ic { font-size: 26px; opacity: .55; }
-.slot-guide { font-size: var(--tile-font); color: var(--cd); opacity: .35; }
 
 .tray {
   flex: 1; min-height: 0; display: flex; flex-wrap: wrap; gap: 16px; align-content: center; justify-content: center;
@@ -51,3 +54,11 @@
 .reward h1 { font-size: 54px; margin: 0; font-weight: normal; }
 .reward-stars { font-size: 56px; letter-spacing: 6px; }
 .reward-mascot { width: 200px; }
+
+/* long sentences (level 6+): smaller picture and tiles so everything fits */
+.pic-long { --tile-h: 58px; --tile-font: 26px; }
+.pic-long .pic-scene { height: min(20vh, 180px); }
+.pic-long .slot-row { gap: 8px; margin: 14px 0 10px; }
+.pic-long .slot { min-width: calc(var(--tile-h) * 1.25); }
+.pic-long .tray { gap: 10px; }
+@media (orientation: portrait) { .level-list { grid-template-columns: minmax(0, 1fr); } }

@@ -46,7 +46,7 @@
         var row = h('button', { class: 'bk-item' },
           h('span', { class: 'bk-pic' }, e.pic || '✏️'),
           h('span', { class: 'bk-tiles' }, ts),
-          h('span', { class: 'bk-date' }, UI.fmtDate(e.date), h('br'), '⭐'.repeat(e.stars || 1)));
+          h('span', { class: 'bk-date' }, UI.fmtDate(e.date), h('br'), e.score != null ? '🏆 ' + e.score + ' 分' : '⭐'.repeat(e.stars || 1)));
         row.onclick = function () { readTiles(ts); };
         box.appendChild(row);
       } else {
@@ -55,7 +55,7 @@
         var item = h('button', { class: 'bk-item story' },
           h('span', { class: 'bk-pic' }, '🎨'),
           h('span', { class: 'bk-tiles col' }, preview, first.length > 2 ? h('span', { class: 'bk-more' }, '⋯') : null),
-          h('span', { class: 'bk-date' }, UI.fmtDate(e.date)));
+          h('span', { class: 'bk-date' }, UI.fmtDate(e.date), e.score != null ? h('br') : null, e.score != null ? '🏆 ' + e.score + ' 分' : null));
         item.onclick = function () { story(screen, e); };
         box.appendChild(item);
       }

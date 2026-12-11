@@ -21,9 +21,9 @@
   background: var(--paper-deep); border: 3px dashed rgba(91,70,54,.3); transition: transform .2s var(--squish);
 }
 .wb-trash.hot { transform: scale(1.25) rotate(-8deg); background: var(--rose); }
-.wb-tools { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
-.wb-tool { flex-direction: column; gap: 2px; padding: 6px 8px; min-width: 92px; }
-.wb-tool-ic { font-size: 32px; }
+.wb-tools { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+.wb-tool { flex-direction: column; gap: 0; padding: 4px 8px; min-width: 92px; min-height: 0; }
+.wb-tool-ic { font-size: 28px; }
 .wb-tool-tx { font-size: 18px; }
 .wb-drawer { margin-top: 10px; background: rgba(255,255,255,.5); border-radius: var(--radius-l); padding: 8px; }
 .wb-tabs { display: flex; gap: 6px; overflow-x: auto; touch-action: pan-x; padding-bottom: 6px; }

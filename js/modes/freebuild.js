@@ -9,7 +9,7 @@
 
   function enter(screen, params) {
     var pics = FREEBUILD.pictures;
-    var pic = params.picture ? pics.filter(function (p) { return p.id === params.picture; })[0] : UI.pickOne(pics);
+    var pic = params.picture ? pics.filter(function (p) { return p.id === params.picture; })[0] : drawPicture(null);
     st = { screen: screen, pic: pic || pics[0], line: [] };
     build();
   }
@@ -154,25 +154,28 @@
   function accepted(res) {
     st.line.forEach(function (t) { t.style.pointerEvents = 'none'; });
     var sentence = text();
+    var tokens = st.line.map(function (t) { return { word: t.word, role: t.dataset.role }; });
+    var W = st.pic.words;
+    var sc = Score.sentence(tokens, res, { what: (W.what || [])[0], where: (W.where || [])[0], when: (W.when || [])[0] });
     UI.readAloud(items(), { whole: sentence.replace('。', '') }).then(function (ok) {
       if (!ok) return;
       Store.addStars(res.stars);
       Store.addToBook({ type: 'sentence', text: sentence, words: st.line.map(function (t) { return t.word.id; }),
-        roles: st.line.map(function (t) { return t.dataset.role; }), pic: st.pic.icon, picId: st.pic.id, stars: res.stars });
+        roles: st.line.map(function (t) { return t.dataset.role; }), pic: st.pic.icon, picId: st.pic.id, stars: res.stars, score: sc.score });
       var silly = res.silly && CONFIG.sillyReaction;
-      UI.celebrate(res.stars >= 4);
+      UI.celebrate(sc.score >= 85);
       UI.flyStars(st.lineEl, res.stars + 3);
       if (silly) { Sound.giggle(); App.later(function () { Speech.say('好好笑的句子！'); }, 300); }
-      else Speech.say(res.stars >= 3 ? '好長的句子！好棒！' : '好棒！');
-      showDone(res, silly);
+      App.later(function () { Score.say(sc); }, silly ? 1600 : 300);
+      showDone(res, silly, sc);
     });
   }
 
-  function showDone(res, silly) {
+  function showDone(res, silly, sc) {
     var ov = h('div', { class: 'overlay' });
     var d = h('div', { class: 'dialog fb-done' },
       silly ? h('div', { class: 'fb-silly' }, '🤭 好好笑的句子！') : h('h2', null, '好棒！'),
-      h('div', { class: 'fb-done-stars' }, '⭐'.repeat(res.stars)),
+      Score.panel(sc),
       h('div', { class: 'fb-saved' }, '📒 存到句子本了'),
       h('div', { class: 'row' },
         h('button', { class: 'btn big sage', onclick: function () { ov.remove(); st.line = []; build(); } }, '✏️ 再造一句'),
@@ -181,9 +184,19 @@
     App.later(function () { document.body.appendChild(ov); }, 900);
   }
 
+  // Pictures come from a shuffled stack (kept on the device): every picture is
+  // shown once before any picture repeats.
+  function drawPicture(current) {
+    var pics = FREEBUILD.pictures, ids = pics.map(function (p) { return p.id; });
+    var deck = Store.get('fbDeck', []).filter(function (id) { return ids.indexOf(id) >= 0 && (!current || id !== current.id); });
+    if (!deck.length) deck = UI.shuffle(ids.filter(function (id) { return !current || id !== current.id; }));
+    var id = deck.shift();
+    Store.set('fbDeck', deck);
+    return pics.filter(function (p) { return p.id === id; })[0] || pics[0];
+  }
+
   function newPicture() {
-    var others = FREEBUILD.pictures.filter(function (p) { return p !== st.pic; });
-    st.pic = UI.pickOne(others);
+    st.pic = drawPicture(st.pic);
     st.line = [];
     Sound.whoosh();
     build();

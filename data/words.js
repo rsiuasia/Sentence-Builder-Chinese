@@ -57,7 +57,18 @@
     '社區': { emoji: '🏘️', card: 'other' },
     '想法': { emoji: '💭', card: 'other' },
     '科學': { emoji: '🔬', card: 'nature' },
-    '品格': { emoji: '💖', card: 'color' }
+    '品格': { emoji: '💖', card: 'color' },
+    // added topics (data/words-more.js)
+    '海洋': { emoji: '🌊', card: 'transport' },
+    '昆蟲': { emoji: '🐞', card: 'nature' },
+    '太空': { emoji: '🪐', card: 'home' },
+    '樂器': { emoji: '🎻', card: 'family' },
+    '蔬菜': { emoji: '🥕', card: 'nature' },
+    '水果': { emoji: '🍓', card: 'food' },
+    '節日': { emoji: '🎉', card: 'color' },
+    '工具': { emoji: '🔨', card: 'other' },
+    '遊樂場': { emoji: '🎠', card: 'transport' },
+    '甜點': { emoji: '🧁', card: 'food' }
   };
 
   var all = [], byId = {};

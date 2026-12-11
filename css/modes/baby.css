@@ -25,3 +25,23 @@ body.baby .screen { background: radial-gradient(ellipse at 50% 120%, #E6F0DD 0%,
 @media (orientation: portrait) {
   .baby-grid { grid-template-columns: 1fr 1fr; padding-top: 110px; }
 }
+/* language switch, top centre of the 寶寶區 main page */
+.baby-langbar {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 6;
+  display: flex; gap: 14px; padding: 8px 12px; border-radius: 999px;
+  background: rgba(255, 250, 240, .85); box-shadow: var(--shadow-soft);
+}
+.baby-langbtn {
+  display: flex; align-items: center; gap: 8px; min-height: 76px; padding: 6px 20px;
+  border: 3px solid transparent; border-radius: 999px; background: #fff; cursor: pointer;
+  font-family: inherit; color: var(--ink); font-size: 24px; font-weight: 700;
+  transition: transform .15s var(--squish);
+}
+.baby-langbtn .bl-flag { font-size: 46px; line-height: 1; }
+.baby-langbtn.on { background: var(--butter); border-color: rgba(91, 70, 54, .45); transform: scale(1.06); }
+.baby-langbtn:active { transform: scale(.92); }
+.baby-grid.has-lang { padding-top: 120px; }
+@media (max-width: 760px) {
+  .baby-langbtn .bl-name { display: none; }
+  .baby-langbtn { padding: 6px 16px; }
+}

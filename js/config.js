@@ -17,8 +17,7 @@ window.CONFIG = {
   // Picture Sentences: sentences per round
   pictureRoundSize: 5,
 
-  // Word Cards: share of a level's cards to open before the next level unlocks
-  cardsUnlockShare: 0.8,
+  // Word Cards: cards loaded per page while scrolling
   cardsPageSize: 36,
 
   // 寶寶區

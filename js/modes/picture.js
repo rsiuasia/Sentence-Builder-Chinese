@@ -9,16 +9,26 @@
 
   function prog() { var p = Store.progress(MODE); p.unlocked = p.unlocked || 1; return p; }
 
-  // role a token plays in a given order (a 誰-word after the verb is the 什麼)
-  function tokenRole(text, order) {
-    var w = WordBank.find(text);
-    if (!w) return 'what';
-    if (w.role === 'who') {
-      var vi = order.findIndex(function (t) { var x = WordBank.find(t); return x && x.role === 'do'; });
-      if (vi >= 0 && order.indexOf(text) > vi) return 'what';
+  // role of the token at index j of an order. A 誰-word after the verb of its
+  // own clause is the 什麼; a new clause starts after ， 。 ！ ？ or a joiner (然後…).
+  function roleAt(order, j) {
+    var seenDo = false;
+    for (var k = 0; k <= j; k++) {
+      var w = WordBank.find(order[k]);
+      var r = w ? w.role : 'what';
+      if (r === 'end' || r === 'next') seenDo = false;
+      if (r === 'who' && seenDo) r = 'what';
+      if (r === 'do') seenDo = true;
+      if (k === j) return r;
     }
-    return w.role;
+    return 'what';
   }
+  function tokenRole(text, order) {
+    var j = order.indexOf(text);
+    if (j < 0) { var w = WordBank.find(text); return w ? w.role : 'what'; }
+    return roleAt(order, j);
+  }
+  var NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
   // ---------------- level picker ----------------
   function picker(screen) {
@@ -29,12 +39,12 @@
     var list = h('div', { class: 'level-list' });
     Object.keys(SENTENCES.levels).forEach(function (k) {
       var lv = +k, L = SENTENCES.levels[k], locked = lv > p.unlocked;
-      var b = h('button', { class: 'btn big level-btn' + (locked ? ' locked' : ''), style: { background: ['', 'var(--sky)', 'var(--sage)', 'var(--butter)', 'var(--peach)', 'var(--lavender)'][lv] } },
-        h('span', { class: 'lv-stars' }, locked ? '🔒' : '⭐'.repeat(lv)),
+      var b = h('button', { class: 'btn big level-btn' + (locked ? ' locked' : ''), style: { background: ['var(--sky)', 'var(--sage)', 'var(--butter)', 'var(--peach)', 'var(--lavender)', 'var(--rose)', 'var(--mint)'][(lv - 1) % 7] } },
+        h('span', { class: 'lv-stars' }, locked ? '🔒' : '第' + NUM[lv] + '關'),
         h('span', { class: 'lv-name' }, L.name));
       b.onclick = function () {
         if (locked) { UI.hint('先完成前面的關卡喔！'); Sound.soft(); return; }
-        Speech.sayNow('第' + '一二三四五'.charAt(lv - 1) + '關');
+        Speech.sayNow('第' + NUM[lv] + '關');
         App.later(function () { startRound(screen, lv); }, 500);
       };
       list.appendChild(b);
@@ -57,7 +67,8 @@
     var s = state.list[state.i], L = state.L, screen = state.screen;
     var main = s.orders[0];
     screen.innerHTML = '';
-    screen.appendChild(h('div', { class: 'screen-title' }, '🖼️ 第' + '一二三四五'.charAt(state.lv - 1) + '關'));
+    screen.classList.toggle('pic-long', main.length > 6);   // long sentences: smaller picture and tiles
+    screen.appendChild(h('div', { class: 'screen-title' }, '🖼️ 第' + NUM[state.lv] + '關'));
 
     // progress dots
     var dots = h('div', { class: 'round-dots' });
@@ -76,8 +87,6 @@
     state.slots = main.map(function (t, j) {
       var role = slotRole(s, j);
       var sl = h('div', { class: 'slot' + (L.colors && role ? ' role-' + role : ' neutral') });
-      if (L.colors && role && ROLE[role]) sl.appendChild(h('span', { class: 'slot-ic' }, ROLE[role].icon || '。'));
-      if (L.guides) sl.appendChild(h('span', { class: 'slot-guide' }, t));
       sl.onclick = function () { if (!state.placed[j]) askSlot(s, j); };
       slotRow.appendChild(sl);
       return sl;
@@ -95,11 +104,11 @@
     App.later(function () { if (state.i === 0) Speech.sayNow(sentenceText(main)); }, 400);
   }
 
-  function sentenceText(order) { return order.join('').replace(/[。！？]/g, ''); }
+  function sentenceText(order) { return order.join('').replace(/[。！？]$/, ''); }
 
   // color of slot j: only when every accepted order agrees on the role there
   function slotRole(s, j) {
-    var roles = s.orders.map(function (o) { return tokenRole(o[j], o); });
+    var roles = s.orders.map(function (o) { return roleAt(o, j); });
     return roles.every(function (r) { return r === roles[0]; }) ? roles[0] : null;
   }
 
@@ -111,7 +120,7 @@
     t.dataset.text = text;
     Drag.attach(t, {
       onTap: function () {
-        Speech.sayNow(text.replace(/[。]/, '句號'));
+        Speech.sayNow({ '。': '句號', '，': '逗號', '！': '驚嘆號', '？': '問號' }[text] || text);
         UI.anim(t, 'pick');
         if (t.parentNode && t.parentNode.classList.contains('slot')) { unplace(t); return; }
         var j = state.placed.indexOf(null);
@@ -164,7 +173,7 @@
     var o = s.orders.filter(function (o) {
       return state.placed.every(function (p, k) { return !p || o[k] === p.dataset.text; });
     })[0] || s.orders[0];
-    var role = tokenRole(o[j], o);
+    var role = roleAt(o, j);
     var who = o.filter(function (x) { return tokenRole(x, o) === 'who'; })[0] || '';
     var verb = (o.filter(function (x) { return tokenRole(x, o) === 'do'; })[0] || '').replace(/^在/, '');
     var msg = {
@@ -173,14 +182,16 @@
       what: verb + '什麼呢？',
       where: who + '在哪裡呢？',
       when: '什麼時候呢？',
-      end: '最後要放「。」喔！'
+      how: '是怎麼樣的呢？',
+      next: '接下來呢？',
+      end: j === o.length - 1 ? '最後要放「。」喔！' : '這裡要停一下，放標點符號喔！'
     }[role] || '再想一想喔！';
     UI.hint(msg);
     UI.peek();
   }
 
   function askSlot(s, j) {
-    var o = s.orders[0], role = slotRole(s, j) || tokenRole(o[j], o);
+    var o = s.orders[0], role = slotRole(s, j) || roleAt(o, j);
     var verb = (o.filter(function (x) { return tokenRole(x, o) === 'do'; })[0] || '').replace(/^在/, '');
     var q = (SENTENCES.slotQuestions[role] || '？').replace('{verb}', verb);
     Speech.sayNow(q);
@@ -204,8 +215,6 @@
     state.placed[j] = null;
     var sl = state.slots[j], s = state.list[state.i], role = slotRole(s, j);
     sl.classList.remove('filled');
-    if (state.L.colors && role && ROLE[role]) sl.appendChild(h('span', { class: 'slot-ic' }, ROLE[role].icon || '。'));
-    if (state.L.guides) sl.appendChild(h('span', { class: 'slot-guide' }, s.orders[0][j]));
     if (!keep) { state.tray.appendChild(t); Sound.pop(); }
   }
 
@@ -214,7 +223,7 @@
     state.tray.querySelectorAll('.tile').forEach(function (e) { e.style.pointerEvents = 'none'; e.style.opacity = '.3'; });
     tiles.forEach(function (t) { t.style.pointerEvents = 'none'; });
     var order = tiles.map(function (t) { return t.dataset.text; });
-    var items = tiles.filter(function (t) { return !/[。！？]/.test(t.dataset.text); }).map(function (t) { return { el: t, text: t.dataset.text }; });
+    var items = tiles.filter(function (t) { return !/^[。！？，]$/.test(t.dataset.text); }).map(function (t) { return { el: t, text: t.dataset.text }; });
     UI.readAloud(items, { whole: sentenceText(order) }).then(function (ok) {
       if (!ok) return;
       UI.celebrate(false);

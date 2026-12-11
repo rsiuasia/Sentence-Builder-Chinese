@@ -14,9 +14,8 @@
     // ---- stars ----
     stars: function () { return get('stars', 0); },
     addStars: function (n) { set('stars', get('stars', 0) + n); document.dispatchEvent(new Event('stars')); },
-    // ---- vocabulary levels unlocked in 單字卡 (games use these too) ----
-    vocabLevel: function () { return get('vocabLevel', 1); },
-    setVocabLevel: function (n) { if (n > get('vocabLevel', 1)) set('vocabLevel', Math.min(4, n)); },
+    // ---- vocabulary levels: every card and word is open (4 = all levels) ----
+    vocabLevel: function () { return 4; },
     // ---- sentence book ----
     book: function () { return get('book', []); },
     addToBook: function (entry) {

@@ -26,7 +26,7 @@ function load(f) {
 }
 const warn = [];
 ctx.console = { log: console.log, error: console.error, warn: (...a) => warn.push(a.join(' ')) };
-['data/words.js', 'data/words-level1.js', 'data/words-level2.js', 'data/words-level3.js', 'data/words-level4.js'].forEach(load);
+['data/words.js', 'data/words-level1.js', 'data/words-level2.js', 'data/words-level3.js', 'data/words-level4.js', 'data/words-more.js'].forEach(load);
 const WB = ctx.WordBank;
 const all = WB.all();
 const errors = [...warn];
@@ -75,23 +75,26 @@ if (load('data/sentences.js')) {
     const list = S.levels[lv].sentences;
     if (list.length < 10) errors.push(`sentences.js level ${lv} has only ${list.length} sentences`);
     list.forEach((s, i) => {
-      s.orders.forEach(o => o.forEach(t => need(`sentences L${lv} #${i + 1}`, t, { level: 1 })));
-      if (s.extra) need(`sentences L${lv} #${i + 1} extra`, s.extra, { level: 1 });
+      s.orders.forEach(o => o.forEach(t => need(`sentences L${lv} #${i + 1}`, t)));
+      if (s.extra) need(`sentences L${lv} #${i + 1} extra`, s.extra);
       const base = s.orders[0].slice().sort().join('|');
       s.orders.forEach(o => { if (o.slice().sort().join('|') !== base) errors.push(`sentences L${lv} #${i + 1}: accepted orders use different tiles`); });
       s.orders.forEach(o => simpCheck(`sentences L${lv}`, o.join('')));
+      if (s.extra && s.orders[0].indexOf(s.extra) >= 0) errors.push(`sentences L${lv} #${i + 1}: extra tile "${s.extra}" is also in the sentence`);
     });
     report.push(`sentences.js level ${lv}: ${list.length} sentences`);
   });
 }
 if (load('data/freebuild.js')) {
   const F = ctx.FREEBUILD;
-  if (F.pictures.length < 8) errors.push(`freebuild.js has only ${F.pictures.length} pictures`);
+  if (F.pictures.length < 50) errors.push(`freebuild.js has only ${F.pictures.length} pictures`);
   F.pictures.forEach(p => Object.keys(p.words).forEach(r => p.words[r].forEach(z => {
-    const w = need(`freebuild ${p.name}`, z, { level: 1 });
+    const w = need(`freebuild ${p.name}`, z);
     if (w && w.role !== r && !(r === 'what' && w.role === 'who')) errors.push(`freebuild ${p.name}: "${z}" is role ${w.role}, listed under ${r}`);
   })));
   F.general.forEach(z => need('freebuild general', z));
+  const ids = {}; F.pictures.forEach(p => { if (ids[p.id]) errors.push(`freebuild: duplicate picture id ${p.id}`); ids[p.id] = 1; });
+  F.pictures.forEach(p => ['who', 'do', 'what'].forEach(r => { if (!(p.words[r] || []).length) errors.push(`freebuild ${p.name}: no ${r} words`); }));
   report.push(`freebuild.js: ${F.pictures.length} pictures`);
 }
 if (load('data/opposites.js')) {

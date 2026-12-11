@@ -14,21 +14,20 @@ Tap **▶️ 開始** once each time the game starts: iPadOS only lets a page sp
 
 | Mode | What it does |
 |---|---|
-| 🖼️ 看圖排句子 Picture Sentences | Put word tiles in order to describe a picture. Levels 1–5, rounds of 5, hints, more than one accepted order. |
-| ✏️ 自由造句 Free Build | Build any sentence from tray rows grouped by role. A rule-based checker gives gentle hints and 1–5 stars. Finished sentences are saved to the Sentence Book. |
-| 🎨 故事白板 Story Whiteboard | A lined board for longer stories: drawer with 8 role tabs, 🎲 ideas, undo, erase, save, and 📸 photo to share. |
-| 📚 單字卡 Word Cards | About 1,075 words in 4 levels. Each card has Chinese, English and Japanese voices, an example sentence and favorites. Browsing a level unlocks the next one. |
+| 🖼️ 看圖排句子 Picture Sentences | Put word tiles in order to describe a picture. 10 levels, from 3-word sentences up to short stories with 「，」「。」, 因為…所以… and 然後. Answer slots start empty. Rounds of 5, hints, more than one accepted order. |
+| ✏️ 自由造句 Free Build | Build any sentence about one of 60 pictures. 🖼️ 換一張圖 draws from a shuffled stack, so no picture repeats until all 60 have been shown. A rule-based checker gives gentle hints; a finished sentence gets a 0–100 score with tips on what to add next, and is saved to the Sentence Book. |
+| 🎨 故事白板 Story Whiteboard | A lined board for longer stories: drawer with 8 role tabs, 🎲 ideas, undo, erase, save, 📸 photo to share, and 🏆 打分數: a 0–100 story score (correct sentences, complete sentences, length, joining words, describing words, punctuation) with up to 3 tips. |
+| 📚 單字卡 Word Cards | About 1,216 words in 41 topics, all open. Filter by 全部 or by level ⭐–⭐⭐⭐⭐. Each card has Chinese, English and Japanese voices, an example sentence and favorites. |
 | 📒 我的句子本 Sentence Book | Saved sentences and stories, newest first. Tap one to hear it. |
 | 🧸 寶寶區 Little Kids area | For a 2–3-year-old sibling: ⚖️ 比一比 (opposites, with a ⏱️ challenge), 🏠 放對地方 (where does it go?), 📚 寶寶單字卡 (picture cards) and 👆 點點看 (tap and learn). |
 
 Every page except the menu has a ↩️ back button (top left) that goes to the page before.
 🏠 Home asks "要回家嗎？" with big ✅ / ❌ buttons. 🚪 Exit closes the page or shows a goodbye screen; inside 寶寶區 it needs a 2-second press, so a toddler can't leave by accident.
 
-## Parent controls (long-press for 2 seconds)
+## Parent controls
 
-- **Word Cards → level stars:** unlock all 4 levels.
-- **寶寶區 → 🌐:** choose the 寶寶區 language (中文 / English / 日本語).
-- **Sentence Book → 🧹 清除:** clear the current tab.
+- **寶寶區 main page → 🇹🇼 / 🇺🇸 / 🇯🇵 (top centre):** choose the 寶寶區 language. Inside a 寶寶區 game, 🌐 does the same with a 2-second press.
+- **Sentence Book → 🧹 清除 (2-second press):** clear the current tab.
 - **`js/config.js`:** round sizes, speech speed, preferred voices, challenge lengths, and the "silly sentence" giggle on/off.
 
 ## Parent pages (not linked from the game)
@@ -48,8 +47,9 @@ css/modes/*.css       one file per mode
 js/config.js          settings a parent may change
 js/core/              store, speech, sound, ui, drag, scene (SVG pictures), homeexit, app (router)
 js/grammar.js         rule-based sentence checker (Free Build)
+js/score.js           0–100 scores and tips for sentences and stories
 js/modes/*.js         one file per mode; each calls App.register(id, {...})
-data/words*.js        the shared word bank, split into words-level1..4.js
+data/words*.js        the shared word bank, split into words-level1..4.js and words-more.js (10 extra topics)
 data/sentences.js     Picture Sentences          data/freebuild.js   Free Build pictures
 data/opposites.js     比一比 pairs                data/scenes.js      放對地方 scenes
 data/explore.js       點點看 pictures
