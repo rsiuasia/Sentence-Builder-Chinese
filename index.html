@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title>句子小達人</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="句子小達人：給小朋友玩的中文造句遊戲">
+  <meta name="theme-color" content="#FBF6EC">
+  <!-- iPad "Add to Home Screen" -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="句子小達人">
+  <meta name="application-name" content="句子小達人">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Rounded fonts: Huninn (jf open 粉圓) for Chinese, Fredoka for English, Zen Maru Gothic for kana -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Fredoka:wght@500;600&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/homeexit.css">
+  <link rel="stylesheet" href="css/modes/menu.css">
+  <link rel="stylesheet" href="css/modes/picture.css">
+  <link rel="stylesheet" href="css/modes/freebuild.css">
+  <link rel="stylesheet" href="css/modes/whiteboard.css">
+  <link rel="stylesheet" href="css/modes/cards.css">
+  <link rel="stylesheet" href="css/modes/book.css">
+  <link rel="stylesheet" href="css/modes/baby.css">
+  <link rel="stylesheet" href="css/modes/opposites.css">
+  <link rel="stylesheet" href="css/modes/placeit.css">
+  <link rel="stylesheet" href="css/modes/babycards.css">
+  <link rel="stylesheet" href="css/modes/explore.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- shared core -->
+  <script src="js/config.js"></script>
+  <script src="audio/audio-map.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/speech.js"></script>
+  <script src="js/core/sound.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/drag.js"></script>
+  <script src="js/core/scene.js"></script>
+  <script src="js/core/homeexit.js"></script>
+  <script src="js/core/app.js"></script>
+
+  <!-- shared word bank (one file per level) and game data -->
+  <script src="data/words.js"></script>
+  <script src="data/words-level1.js"></script>
+  <script src="data/words-level2.js"></script>
+  <script src="data/words-level3.js"></script>
+  <script src="data/words-level4.js"></script>
+  <script src="data/sentences.js"></script>
+  <script src="data/freebuild.js"></script>
+  <script src="data/opposites.js"></script>
+  <script src="data/scenes.js"></script>
+  <script src="data/explore.js"></script>
+  <script src="js/grammar.js"></script>
+
+  <!-- modes: one file each -->
+  <script src="js/modes/menu.js"></script>
+  <script src="js/modes/picture.js"></script>
+  <script src="js/modes/freebuild.js"></script>
+  <script src="js/modes/whiteboard.js"></script>
+  <script src="js/modes/cards.js"></script>
+  <script src="js/modes/book.js"></script>
+  <script src="js/modes/baby.js"></script>
+  <script src="js/modes/opposites.js"></script>
+  <script src="js/modes/placeit.js"></script>
+  <script src="js/modes/babycards.js"></script>
+  <script src="js/modes/explore.js"></script>
+</body>
+</html>

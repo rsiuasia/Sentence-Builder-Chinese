@@ -1,0 +1,28 @@
+/* 寶寶區 (Little Kids area): picker + shared pieces for its four games */
+body.baby { background: var(--paper); }
+body.baby .screen { background: radial-gradient(ellipse at 50% 120%, #E6F0DD 0%, var(--paper) 60%); }
+.baby-grid {
+  flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4vmin;
+  padding: 92px 7vw 6vh; align-content: center; max-width: 1100px; width: 100%; margin: 0 auto;
+}
+.baby-grid.two { padding-top: 40px; }
+.baby-card {
+  border: 3px solid rgba(91, 70, 54, .14); background: var(--bc, var(--butter)); cursor: pointer;
+  border-radius: 46px 40px 48px 38px / 40px 48px 38px 46px;
+  box-shadow: var(--shadow-soft), inset 0 14px 18px rgba(255, 255, 255, .45);
+  min-height: clamp(160px, 30vh, 300px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; font-family: inherit; color: var(--ink);
+  transition: transform .15s var(--squish);
+}
+.baby-card::after { content: ""; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
+.baby-card:active { transform: scale(.94, .9); }
+.baby-card > span { font-size: clamp(90px, 15vmin, 150px); line-height: 1; filter: drop-shadow(0 6px 3px rgba(120, 90, 60, .2)); }
+.baby-card small { font-size: 30px; margin-top: 8px; }
+.btn.parent-btn.baby-lang { position: absolute; left: 14px; bottom: 14px; right: auto; width: auto; z-index: 5; }
+.baby-back { position: absolute; top: 12px; left: 14px; z-index: 50; width: 72px; height: 72px; font-size: 34px; }
+.baby-celebrate { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+.baby-celebrate-m { width: min(40vmin, 300px); animation: hop 1s var(--squish) 2; }
+.baby-again { width: 150px; height: 150px; border-radius: 50%; padding: 0; font-size: 70px; }
+@media (orientation: portrait) {
+  .baby-grid { grid-template-columns: 1fr 1fr; padding-top: 110px; }
+}

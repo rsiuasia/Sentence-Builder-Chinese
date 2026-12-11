@@ -1,0 +1,53 @@
+/* 看圖排句子 */
+.level-list { flex: 1; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; }
+.level-btn { width: min(640px, 90vw); justify-content: flex-start; gap: 22px; }
+.level-btn.locked { filter: grayscale(.7); opacity: .6; }
+.lv-stars { min-width: 150px; font-size: 26px; text-align: left; }
+.lv-name { font-size: 32px; }
+
+.round-dots { display: flex; gap: 10px; justify-content: center; margin: -4px 0 8px; }
+.round-dots .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--paper-deep); border: 2px solid rgba(91,70,54,.2); }
+.round-dots .dot.done { background: var(--sage); }
+.round-dots .dot.now { background: var(--butter); transform: scale(1.3); }
+
+.pic-top { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.pic-scene {
+  position: relative; width: min(560px, 70vw); height: min(30vh, 260px); border-radius: var(--radius-l);
+  overflow: hidden; border: 4px solid #fff; box-shadow: var(--shadow-soft);
+}
+.pic-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pic-emoji {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: min(15vh, 130px); letter-spacing: 8px; filter: drop-shadow(0 6px 4px rgba(91,70,54,.25));
+}
+.speak-btn { width: 96px; height: 96px; font-size: 44px; }
+
+.slot-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 26px 0 18px; }
+.slot {
+  --c: var(--role-none); --cd: var(--role-none-deep);
+  min-width: calc(var(--tile-h) * 1.7); min-height: calc(var(--tile-h) + 16px); padding: 6px;
+  border-radius: var(--radius-pebble); border: 4px dashed color-mix(in srgb, var(--cd) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 30%, var(--white));
+  display: flex; align-items: center; justify-content: center; gap: 6px; position: relative; cursor: pointer;
+}
+.slot.role-who { --c: var(--role-who); --cd: var(--role-who-deep); }
+.slot.role-do { --c: var(--role-do); --cd: var(--role-do-deep); }
+.slot.role-what { --c: var(--role-what); --cd: var(--role-what-deep); }
+.slot.role-where { --c: var(--role-where); --cd: var(--role-where-deep); }
+.slot.role-when { --c: var(--role-when); --cd: var(--role-when-deep); }
+.slot.role-end { --c: var(--role-end); --cd: var(--role-end-deep); min-width: var(--tile-h); }
+.slot.neutral { --c: #E8E2D8; --cd: #9A8F82; }
+.slot.filled { border-style: solid; border-color: transparent; background: transparent; }
+.slot-ic { font-size: 26px; opacity: .55; }
+.slot-guide { font-size: var(--tile-font); color: var(--cd); opacity: .35; }
+
+.tray {
+  flex: 1; min-height: 0; display: flex; flex-wrap: wrap; gap: 16px; align-content: center; justify-content: center;
+  padding: 14px; border-radius: var(--radius-l); background: rgba(255,255,255,.35);
+}
+.next-btn { position: fixed; right: 26px; bottom: 26px; z-index: 50; font-size: 50px; animation: popin .4s var(--squish), bob 2s 1s ease-in-out infinite; }
+
+.reward { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; }
+.reward h1 { font-size: 54px; margin: 0; font-weight: normal; }
+.reward-stars { font-size: 56px; letter-spacing: 6px; }
+.reward-mascot { width: 200px; }

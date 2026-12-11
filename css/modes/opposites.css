@@ -1,0 +1,60 @@
+/* 寶寶區 → ⚖️ 比一比 (Opposites) */
+.op-picker { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.op-stages { display: flex; justify-content: center; gap: 18px; padding-bottom: 4vh; font-size: 46px; }
+.op-stage { opacity: .25; filter: grayscale(1); }
+.op-stage.on { opacity: 1; filter: none; }
+.op-wrap { flex: 1; display: flex; flex-direction: column; padding: 90px 3vw 2vh; gap: 2vh; min-height: 0; }
+.op-holder { flex: 1; display: flex; min-height: 0; }
+.op-panels { flex: 1; display: flex; gap: 4vw; align-items: stretch; justify-content: center; min-height: 0; }
+.op-panel {
+  flex: 1; max-width: 46vw; aspect-ratio: 1; max-height: 100%; align-self: center;
+  background: var(--white); border: 3px solid rgba(91, 70, 54, .14); cursor: pointer; padding: 2%;
+  border-radius: 44px 38px 46px 36px / 38px 46px 36px 44px; box-shadow: var(--shadow-soft);
+  transition: transform .18s var(--squish), box-shadow .3s; position: relative; overflow: hidden;
+}
+.op-panel svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.op-panel:active { transform: scale(.96); }
+.op-panel.op-teach { animation: wiggle .9s ease-in-out infinite; box-shadow: 0 0 0 8px var(--butter), var(--shadow-lift); }
+.op-panel.op-hint { animation: glow 1.4s ease-in-out infinite; box-shadow: 0 0 0 8px var(--butter), var(--shadow-soft); }
+.op-panel.op-right { box-shadow: 0 0 0 10px var(--sage), var(--shadow-lift); animation: hop .6s var(--squish); }
+.op-bottom { display: flex; align-items: center; justify-content: center; gap: 30px; min-height: 120px; }
+.op-say.btn.round { width: 116px; height: 116px; font-size: 56px; }
+.op-dots { display: flex; gap: 14px; }
+.op-dots span { width: 30px; height: 30px; border-radius: 50%; background: var(--paper-deep); border: 2px solid rgba(91, 70, 54, .15); transition: background .3s; }
+.op-dots span.done { background: var(--butter); animation: popin .3s var(--squish); }
+.op-newstage { font-size: 80px; animation: popin .5s var(--squish); }
+
+/* drawings */
+.op-run { animation: oprun linear infinite; }
+@keyframes oprun { from { transform: translateX(-40px); } to { transform: translateX(190px); } }
+.op-steam { animation: opsteam 2.2s ease-in-out infinite; opacity: 0; }
+@keyframes opsteam { 0% { transform: translateY(10px); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(-16px); opacity: 0; } }
+.op-twinkle { animation: sparkle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.op-pulse { animation: pulse 2s ease-in-out infinite; }
+.op-snow { animation: opsnow 4s linear infinite; }
+@keyframes opsnow { from { transform: translateY(-20px); } to { transform: translateY(220px); } }
+
+/* ⏱️ challenge */
+.op-dur small { font-size: 34px; }
+.op-count { flex: 1; display: flex; align-items: center; justify-content: center; font-size: min(50vmin, 360px); color: var(--peach-deep); font-family: var(--font-en); }
+.op-count.pop { animation: popin .5s var(--squish); }
+.op-timer { height: 28px; border-radius: 14px; background: var(--paper-deep); overflow: hidden; margin: 0 90px 0 90px; border: 2px solid rgba(91, 70, 54, .12); }
+.op-timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--sage), var(--mint)); border-radius: 14px; transition: width .15s linear; }
+.op-timer.low .op-timer-fill { background: linear-gradient(90deg, var(--peach), var(--butter)); animation: pulse 1s ease-in-out infinite; }
+.op-apples { flex: 1; display: flex; gap: 4px; font-size: 40px; overflow-x: auto; max-width: 70vw; scrollbar-width: none; }
+.op-apple { animation: popin .35s var(--squish); flex: none; }
+.op-result { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 90px 5vw 4vh; }
+.op-result-n { font-size: 110px; font-family: var(--font-en); }
+.op-result-apples { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 44px; max-width: 80vw; }
+.op-result-apples span { animation: popin .4s var(--squish) both; }
+.op-record { font-size: 64px; color: var(--peach-deep); animation: hop 1s var(--squish) 3; }
+.op-best { font-size: 44px; opacity: .8; }
+@media (orientation: portrait) {
+  .op-panels { flex-direction: column; align-items: center; }
+  .op-panel { max-width: none; width: auto; height: 100%; max-height: 38vh; flex: 1 1 0; }
+}
+/* the moving pictures ARE the lesson (fast / slow), so they keep moving, only slower effects stop */
+@media (prefers-reduced-motion: reduce) {
+  .op-steam, .op-twinkle, .op-pulse, .op-snow { animation: none; opacity: .8; }
+  .op-panel.op-teach, .op-panel.op-hint { animation: none; }
+}

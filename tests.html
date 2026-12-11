@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>句子小達人 — grammar tests</title>
+<!-- Parent / developer page: runs the Free Build grammar checker (js/grammar.js)
+     on good and bad sentences and shows pass / fail. Not linked from the game. -->
+<style>
+  body { font-family: "PingFang TC", "Huninn", sans-serif; background: #FBF6EC; color: #5B4636; margin: 24px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  #sum { font-size: 22px; margin: 10px 0 18px; }
+  table { border-collapse: collapse; width: 100%; background: #FFFDF8; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 8px 12px; border-bottom: 1px solid #EFE4D2; text-align: left; font-size: 18px; }
+  th { background: #F3EAD6; }
+  .pass { color: #4A7F38; font-weight: bold; } .fail { color: #B05B74; font-weight: bold; background: #FCE8EE; }
+  code { font-size: 15px; background: #F3EAD6; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>🧪 Grammar tests (自由造句)</h1>
+<div>Each row builds a sentence from word-bank words with <code>Grammar.fromText</code> and checks the result of <code>Grammar.check</code>.</div>
+<div id="sum"></div>
+<table><thead><tr><th>#</th><th>Sentence</th><th>Expected</th><th>Got</th><th>Hint / stars</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+
+<script>window.Store = { vocabLevel: function () { return 4; }, get: function (k, d) { return d; } };</script>
+<script src="data/words.js"></script>
+<script src="data/words-level1.js"></script>
+<script src="data/words-level2.js"></script>
+<script src="data/words-level3.js"></script>
+<script src="data/words-level4.js"></script>
+<script src="js/grammar.js"></script>
+<script>
+// [words, expected code, extra checks]  — expected 'ok' may also give stars / silly
+var CASES = [
+  // ---- good sentences ----
+  [['我', '吃', '蘋果'], 'ok', { stars: 2 }],
+  [['我', '吃', '蘋果', '。'], 'ok', { stars: 3 }],
+  [['小狗', '跑步'], 'ok', { stars: 1 }],
+  [['媽媽', '在公園', '看', '書', '。'], 'ok', { stars: 4 }],
+  [['今天', '我', '在公園', '踢', '足球', '。'], 'ok', { stars: 5 }],
+  [['我', '今天', '在公園', '踢', '足球', '。'], 'ok', { stars: 5 }],
+  [['我', '抱', '小狗'], 'ok', { stars: 2 }],               // animal after the verb = 什麼
+  [['貓咪', '追', '小鳥', '。'], 'ok', { stars: 3 }],
+  [['寶寶', '睡覺', '。'], 'ok', { stars: 2 }],
+  // ---- silly but correct ----
+  [['小狗', '喝', '蘋果'], 'ok', { silly: true }],
+  [['我', '在冰箱裡', '睡覺'], 'ok', { silly: true }],
+  [['小狗', '開車'], 'ok', { silly: true }],               // driving is for people
+  [['小狗', '吃', '蘋果'], 'ok', { silly: false }],
+  // ---- problems ----
+  [[], 'empty'],
+  [['吃', '蘋果'], 'noWho'],
+  [['我', '蘋果'], 'noDo'],
+  [['我', '吃', '喝', '蘋果'], 'twoDo'],
+  [['我', '吃', '蘋果', '香蕉'], 'twoMore'],
+  [['我', '。', '吃', '蘋果'], 'endLast'],
+  [['吃', '我', '蘋果'], 'noWho'],                            // 我 after the verb reads as 什麼
+  [['我', '吃', '蘋果', '在公園'], 'whereBeforeDo'],
+  [['在公園', '我', '吃', '蘋果'], 'whereAfterWho'],
+  [['我', '吃', '蘋果', '今天'], 'whenFront'],
+  [['我', '在公園', '今天', '吃', '蘋果'], 'whenBeforeWhere'],
+  [['我', '蘋果', '吃'], 'whatAfterDo'],
+  [['我', '吃'], 'needObj'],
+  [['寶寶', '睡覺', '床'], 'noObj']
+];
+
+var rows = document.getElementById('rows'), pass = 0, fail = 0;
+CASES.forEach(function (c, i) {
+  var got, res, ok, note = '';
+  try {
+    res = Grammar.check(Grammar.fromText(c[0]));
+    got = res.code;
+    ok = got === c[1];
+    if (ok && c[2]) {
+      if (c[2].stars != null && res.stars !== c[2].stars) { ok = false; note = 'stars ' + res.stars + ' ≠ ' + c[2].stars; }
+      if (c[2].silly != null && res.silly !== c[2].silly) { ok = false; note = 'silly ' + res.silly + ' ≠ ' + c[2].silly; }
+    }
+    if (!note) note = res.ok ? '⭐'.repeat(res.stars) + (res.silly ? ' 🤭 silly' : '') : res.hint;
+  } catch (e) { got = 'ERROR'; ok = false; note = e.message; }
+  ok ? pass++ : fail++;
+  var tr = document.createElement('tr');
+  tr.className = ok ? '' : 'fail';
+  [i + 1, c[0].join(' ') || '(empty)', c[1], got, note, ok ? '✅' : '❌'].forEach(function (v, k) {
+    var td = document.createElement('td'); td.textContent = v; if (k === 5) td.className = ok ? 'pass' : 'fail'; tr.appendChild(td);
+  });
+  rows.appendChild(tr);
+});
+document.getElementById('sum').innerHTML = '<span class="pass">' + pass + ' passed</span> · <span class="' + (fail ? 'fail' : 'pass') + '">' + fail + ' failed</span>';
+window.TEST_RESULT = { pass: pass, fail: fail };
+</script>
+</body>
+</html>

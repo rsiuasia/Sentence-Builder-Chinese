@@ -1,0 +1,77 @@
+/* 寶寶區 → 👆 點點看 (Tap and Learn) */
+.ex-picker {
+  flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4vmin; padding: 92px 4vw 110px;
+  align-content: safe center; overflow-y: auto; grid-auto-rows: max-content; min-height: 0;
+}
+@media (orientation: portrait) { .ex-picker { grid-template-columns: repeat(2, 1fr); } }
+.ex-thumb {
+  position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10; min-height: 0; padding: 0; border-radius: 26px; overflow: hidden; cursor: pointer;
+  border: 3px solid rgba(91, 70, 54, .14); box-shadow: var(--shadow-soft); background: var(--white);
+}
+.ex-thumb svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.ex-thumb:active { transform: scale(.95); }
+.ex-check { position: absolute; right: 8px; top: 4px; font-size: 34px; }
+.ex-findbtn { position: absolute; right: 16px; bottom: 14px; font-size: 46px; min-width: 110px; background: var(--butter); }
+.ex-findbtn.locked { background: var(--paper-deep); opacity: .7; }
+
+.ex-wrap { flex: 1; display: flex; gap: 1.6vw; padding: 88px 1.6vw 1.6vh; min-height: 0; }
+.ex-stage { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.ex-pic {
+  position: relative; aspect-ratio: 16 / 10; width: min(100cqw, 160cqh); container-type: inline-size;
+  border-radius: 30px; overflow: hidden; box-shadow: var(--shadow-soft); border: 3px solid rgba(91, 70, 54, .12);
+}
+.ex-pic > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ex-obj {
+  position: absolute; transform: translate(-50%, -50%); padding: 0; border: none; background: none; cursor: pointer;
+  width: calc(var(--sz) + 4.5cqw); height: calc(var(--sz) + 4.5cqw); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.ex-in { display: block; font-size: var(--sz); line-height: 1; filter: drop-shadow(0 3px 2px rgba(91, 70, 54, .22)); pointer-events: none; }
+.ex-in img { width: var(--sz); height: var(--sz); object-fit: contain; }
+.ex-obj.found::after { content: "✨"; position: absolute; right: -2%; top: -6%; font-size: max(14px, calc(var(--sz) * .35)); animation: sparkle 2s ease-in-out infinite; pointer-events: none; }
+.ex-obj.glow .ex-in { animation: glow 1.2s ease-in-out infinite; }
+.ex-obj.glow { background: radial-gradient(circle, rgba(255, 236, 160, .75), transparent 70%); }
+.ex-spark {
+  position: absolute; left: 50%; top: 50%; color: #F6C85F; font-size: 22px; pointer-events: none;
+  animation: exspark .8s ease-out forwards;
+}
+@keyframes exspark { from { transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(.5); opacity: 1; } to { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-70px) scale(1.2); opacity: 0; } }
+/* tiny actions */
+.ex-obj.a-wag .ex-in { animation: wiggle .8s ease-in-out; }
+.ex-obj.a-hop .ex-in, .ex-obj.a-bounce .ex-in { animation: hop .6s var(--squish) 2; }
+.ex-obj.a-toot .ex-in, .ex-obj.a-honk .ex-in { animation: exshake .5s ease-in-out 2; }
+.ex-obj.a-fly .ex-in { animation: exfly 1.2s ease-in-out; }
+.ex-obj.a-spin .ex-in { animation: exspin 1s var(--squish); }
+.ex-obj.a-swim .ex-in { animation: exswim 1.2s ease-in-out; }
+.ex-obj.a-twinkle .ex-in, .ex-obj.a-flash .ex-in { animation: exflash .4s ease-in-out 3; }
+@keyframes exshake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8%) rotate(-4deg); } 75% { transform: translateX(8%) rotate(4deg); } }
+@keyframes exfly { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(10%, -40%) rotate(-8deg); } 70% { transform: translate(-10%, -25%) rotate(8deg); } }
+@keyframes exspin { to { transform: rotate(360deg); } }
+@keyframes exswim { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(30%) scaleX(-1); } }
+@keyframes exflash { 0%, 100% { filter: brightness(1); transform: scale(1); } 50% { filter: brightness(1.4) drop-shadow(0 0 10px #FFE88A); transform: scale(1.15); } }
+
+.ex-panel {
+  width: 236px; flex: none; display: flex; flex-direction: column; gap: 12px; align-items: stretch;
+  background: rgba(255, 253, 248, .7); border-radius: 28px; padding: 14px 10px; border: 2px solid rgba(91, 70, 54, .1); min-height: 0;
+}
+.ex-progress { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ex-progress span { width: 16px; height: 16px; border-radius: 50%; background: var(--paper-deep); }
+.ex-progress span.on { background: var(--butter); animation: popin .3s var(--squish); }
+.ex-say.btn.round { width: 90px; height: 90px; font-size: 40px; align-self: center; }
+.ex-chips { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; min-height: 0; }
+.ex-chip {
+  display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 6px 14px; border-radius: 22px;
+  background: var(--white); border: 2px solid rgba(91, 70, 54, .12); box-shadow: var(--shadow-soft);
+  font-family: inherit; font-size: 26px; white-space: nowrap; color: var(--ink); cursor: pointer; animation: popin .35s var(--squish); flex: none;
+}
+.ex-chip span { font-size: 38px; line-height: 1; display: flex; }
+.ex-chip span img { width: 40px; height: 40px; }
+.ex-chip b { font-weight: normal; }
+.ex-next { position: absolute; right: 24px; bottom: 24px; z-index: 60; border-radius: 50%; width: 130px; height: 130px; padding: 0; animation: bob 1.8s ease-in-out infinite; }
+@media (orientation: portrait) {
+  .ex-wrap { flex-direction: column; padding-top: 96px; }
+  .ex-panel { width: auto; height: 190px; flex-direction: row; align-items: center; }
+  .ex-progress { width: 70px; }
+  .ex-chips { flex-direction: row; overflow-x: auto; overflow-y: hidden; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .ex-obj.found::after, .ex-next { animation: none; } }

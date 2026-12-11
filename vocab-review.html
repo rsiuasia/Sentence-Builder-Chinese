@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>句子小達人 — 單字檢查 (parents)</title>
+<!-- Parent page to review the whole word bank. Not linked from the game menu.
+     Filter by role / topic / level, search, and list words with missing fields. -->
+<style>
+  body { font-family: "PingFang TC", "Huninn", sans-serif; background: #FBF6EC; color: #5B4636; margin: 0; }
+  header { position: sticky; top: 0; background: #F3EAD6; padding: 14px 18px; z-index: 2; box-shadow: 0 2px 8px rgba(91,70,54,.12); }
+  h1 { font-size: 22px; margin: 0 0 10px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  select, input, button { font: inherit; font-size: 16px; padding: 6px 10px; border-radius: 10px; border: 1px solid #D9C9AE; background: #FFFDF8; color: inherit; }
+  button.on { background: #F6DD8B; }
+  #count { margin-left: auto; font-size: 15px; opacity: .8; }
+  table { border-collapse: collapse; width: 100%; background: #FFFDF8; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid #EFE4D2; text-align: left; font-size: 15px; vertical-align: top; }
+  th { background: #FBF1DA; position: sticky; top: 104px; cursor: pointer; white-space: nowrap; }
+  td.em { font-size: 28px; text-align: center; }
+  td.em img { width: 32px; height: 32px; }
+  td.zh { font-size: 20px; white-space: nowrap; }
+  .role { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 14px; white-space: nowrap; }
+  .r-who { background: #8EC1E8; } .r-do { background: #9CCB8A; } .r-what { background: #F5B07A; } .r-where { background: #BBA3E0; }
+  .r-when { background: #F4D774; } .r-how { background: #F2A9C0; } .r-next { background: #8FD1C8; } .r-end { background: #C9C2B8; }
+  .miss { background: #FCE8EE; color: #B05B74; font-weight: bold; }
+  .flag { font-size: 12px; background: #EFE4D2; border-radius: 6px; padding: 1px 5px; margin-right: 3px; white-space: nowrap; }
+  small { opacity: .7; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 單字檢查 · Word bank review</h1>
+  <div class="bar">
+    <select id="role"><option value="">所有角色</option></select>
+    <select id="topic"><option value="">所有主題</option></select>
+    <select id="level"><option value="">所有等級</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    <select id="toddler"><option value="">全部</option><option value="1">只看寶寶字 (T)</option></select>
+    <input id="q" type="search" placeholder="搜尋 中文 / English / かな…">
+    <button id="missing">⚠️ 缺少欄位</button>
+    <span id="count"></span>
+  </div>
+</header>
+<table>
+  <thead><tr>
+    <th data-k="emoji">圖</th><th data-k="zh">中文</th><th data-k="role">角色</th><th data-k="topic">主題</th><th data-k="level">等級</th>
+    <th data-k="en">English</th><th data-k="ja">日本語</th><th data-k="meaning">意思</th><th data-k="example">例句</th><th>flags</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>window.Store = { vocabLevel: function () { return 4; }, get: function (k, d) { return d; } };</script>
+<script src="data/words.js"></script>
+<script src="data/words-level1.js"></script>
+<script src="data/words-level2.js"></script>
+<script src="data/words-level3.js"></script>
+<script src="data/words-level4.js"></script>
+<script>
+(function () {
+  var ROLES = { who: '誰', do: '做什麼', what: '什麼', where: '在哪裡', when: '什麼時候', how: '怎麼樣', next: '接下來', end: '。！？' };
+  var all = WordBank.all(), onlyMissing = false, sortKey = null, sortDir = 1;
+  var $ = function (id) { return document.getElementById(id); };
+  Object.keys(ROLES).forEach(function (r) { $('role').add(new Option(ROLES[r] + ' (' + r + ')', r)); });
+  Object.keys(WordBank.TOPICS).forEach(function (t) { $('topic').add(new Option(WordBank.TOPICS[t].emoji + ' ' + t, t)); });
+
+  // fields every word should have (a picture is optional: words without one get a plain card)
+  function missing(w) {
+    var m = [];
+    ['zh', 'role', 'category', 'topic', 'en', 'ja', 'meaning', 'example'].forEach(function (k) { if (!w[k]) m.push(k); });
+    if (w.toddler && !w.emoji && !w.art) m.push('emoji');   // 寶寶區 words must have a picture
+    if (w.role === 'do' && !w.needsObject && !w.noObject && !w.optionalObject) m.push('verb flag');
+    if (w.example && w.example.indexOf(WordBank.cardName(w)) < 0 && w.example.indexOf(w.zh) < 0) m.push('example lacks word');
+    return m;
+  }
+
+  function render() {
+    var role = $('role').value, topic = $('topic').value, level = $('level').value, tod = $('toddler').value;
+    var q = $('q').value.trim().toLowerCase();
+    var list = all.filter(function (w) {
+      if (role && w.role !== role) return false;
+      if (topic && w.topic !== topic) return false;
+      if (level && String(w.level) !== level) return false;
+      if (tod && !w.toddler) return false;
+      if (onlyMissing && !missing(w).length) return false;
+      if (q && [w.zh, w.base, w.en, w.ja, w.jaKanji, w.meaning, w.example].join(' ').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    if (sortKey) list = list.slice().sort(function (a, b) { return String(a[sortKey] || '').localeCompare(String(b[sortKey] || ''), 'zh-Hant') * sortDir; });
+    var html = list.map(function (w) {
+      var m = missing(w);
+      function cell(k, cls) { return '<td class="' + (cls || '') + (m.indexOf(k) >= 0 ? ' miss' : '') + '">' + esc(w[k] || (m.indexOf(k) >= 0 ? '—' : '')) + '</td>'; }
+      var flags = [];
+      if (w.toddler) flags.push('T 寶寶');
+      if (w.needsObject) flags.push('O 要受詞'); if (w.noObject) flags.push('N 不要受詞'); if (w.optionalObject) flags.push('P 可有可無');
+      if (w.human) flags.push('H 人做的');
+      if (w.objects) flags.push('o=' + w.objects.join(','));
+      if (w.base) flags.push('b=' + w.base);
+      if (w.things) flags.push('x=' + w.things);
+      if (w.art) flags.push('art');
+      return '<tr>' +
+        '<td class="em' + (m.indexOf('emoji') >= 0 ? ' miss' : '') + '">' + (w.art ? '<img src="' + w.art + '" alt="">' : (w.emoji || '<small>▫️ 簡單卡</small>')) + '</td>' +
+        '<td class="zh">' + esc(w.zh) + '</td>' +
+        '<td><span class="role r-' + w.role + '">' + (ROLES[w.role] || w.role) + '</span><br><small>' + esc(w.category) + '</small></td>' +
+        cell('topic') + '<td>' + w.level + '</td>' + cell('en') +
+        '<td' + (m.indexOf('ja') >= 0 ? ' class="miss"' : '') + '>' + esc(w.ja || '—') + (w.jaKanji ? '<br><small>' + esc(w.jaKanji) + '</small>' : '') + '</td>' +
+        cell('meaning') +
+        '<td' + (m.indexOf('example') >= 0 || m.indexOf('example lacks word') >= 0 ? ' class="miss"' : '') + '>' + esc(w.example || '—') + '</td>' +
+        '<td>' + flags.map(function (f) { return '<span class="flag">' + esc(f) + '</span>'; }).join('') +
+        (m.length ? '<div class="miss">⚠️ ' + m.join(', ') + '</div>' : '') + '</td></tr>';
+    }).join('');
+    $('rows').innerHTML = html;
+    $('count').textContent = list.length + ' / ' + all.length + ' 個字 · 缺少欄位: ' + all.filter(function (w) { return missing(w).length; }).length;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  ['role', 'topic', 'level', 'toddler'].forEach(function (id) { $(id).onchange = render; });
+  $('q').oninput = render;
+  $('missing').onclick = function () { onlyMissing = !onlyMissing; this.classList.toggle('on', onlyMissing); render(); };
+  document.querySelectorAll('th[data-k]').forEach(function (th) {
+    th.onclick = function () { var k = th.getAttribute('data-k'); sortDir = sortKey === k ? -sortDir : 1; sortKey = k; render(); };
+  });
+  render();
+})();
+</script>
+</body>
+</html>

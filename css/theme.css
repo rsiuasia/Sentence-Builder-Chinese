@@ -1,0 +1,93 @@
+/* =====================================================================
+   句子小達人 — THEME
+   Every color, font, radius and shadow lives here so the whole look can
+   be retuned in one place. Other CSS files only use these variables.
+   ===================================================================== */
+
+/* Self-hosted fallback for the rounded Traditional Chinese font.
+   Used only if Google Fonts' "Huninn" cannot be loaded (SIL Open Font License). */
+@font-face {
+  font-family: "HuninnLocal";
+  src: url("../fonts/Huninn-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  /* ---- paper & ink ---- */
+  --paper: #FBF6EC;
+  --paper-deep: #F3EAD6;
+  --ink: #5B4636;            /* warm dark brown, never pure black */
+  --ink-soft: #8A7362;
+  --white: #FFFDF8;
+
+  /* ---- main pastels ---- */
+  --sage: #A8C69F;
+  --sky: #9CCBE6;
+  --butter: #F6DD8B;
+  --peach: #F7B89B;
+  --rose: #F2B5C4;
+  --lavender: #C9B8E8;
+  --mint: #A7DCCF;
+
+  /* deeper versions of the pastels (outlines, big characters) */
+  --sage-deep: #5E8455;
+  --sky-deep: #3F7FA6;
+  --butter-deep: #A9862A;
+  --peach-deep: #B5643F;
+  --rose-deep: #B05B74;
+  --lavender-deep: #7461A6;
+  --mint-deep: #3F8B79;
+
+  /* ---- role colors (tiles) + ~35% darker tone for the word ---- */
+  --role-who: #8EC1E8;   --role-who-deep: #2F6E9E;
+  --role-do: #9CCB8A;    --role-do-deep: #4A7F38;
+  --role-what: #F5B07A;  --role-what-deep: #A85A1E;
+  --role-where: #BBA3E0; --role-where-deep: #6A4FA0;
+  --role-when: #F4D774;  --role-when-deep: #8C7410;
+  --role-how: #F2A9C0;   --role-how-deep: #A64466;
+  --role-next: #8FD1C8;  --role-next-deep: #2F7E73;
+  --role-end: #C9C2B8;   --role-end-deep: #6B6158;
+  --role-none: #E4DCCD;  --role-none-deep: #8A7D6C;
+
+  /* ---- fonts ---- */
+  --font-zh: "Huninn", "HuninnLocal", "PingFang TC", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif;
+  --font-en: "Fredoka", "Nunito", "Arial Rounded MT Bold", var(--font-zh);
+  --font-ja: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", var(--font-zh);
+
+  /* ---- shapes ---- */
+  --radius-s: 14px;
+  --radius: 22px;
+  --radius-l: 32px;
+  --radius-pebble: 28px 24px 30px 22px / 24px 30px 22px 28px;  /* hand-cut, slightly uneven */
+
+  /* ---- shadows ---- */
+  --shadow-soft: 0 4px 0 rgba(120, 90, 60, 0.10), 0 8px 18px rgba(120, 90, 60, 0.14);
+  --shadow-lift: 0 10px 0 rgba(120, 90, 60, 0.08), 0 18px 30px rgba(120, 90, 60, 0.22);
+  --shadow-inset: inset 0 3px 0 rgba(255, 255, 255, 0.55), inset 0 -4px 0 rgba(120, 90, 60, 0.10);
+  --outline: 2px solid rgba(91, 70, 54, 0.18);
+
+  /* ---- sizes ---- */
+  --tap-min: 64px;
+  --tile-font: clamp(26px, 3.6vw, 40px);
+  --tile-h: clamp(64px, 8vw, 86px);
+
+  /* ---- motion ---- */
+  --squish: cubic-bezier(.34, 1.56, .64, 1);
+  --drift-time: 90s;
+
+  /* paper grain: an inline SVG noise texture, very faint */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --wash: radial-gradient(ellipse at 15% 10%, rgba(246, 221, 139, .22), transparent 55%),
+          radial-gradient(ellipse at 85% 90%, rgba(168, 198, 159, .22), transparent 55%),
+          radial-gradient(ellipse at 90% 15%, rgba(156, 203, 230, .18), transparent 50%);
+}
+
+/* topic → card color (vocabulary cards) */
+.topic-animal  { --card: var(--peach);    --card-deep: var(--peach-deep); }
+.topic-food    { --card: var(--butter);   --card-deep: var(--butter-deep); }
+.topic-transport { --card: var(--sky);    --card-deep: var(--sky-deep); }
+.topic-nature  { --card: var(--sage);     --card-deep: var(--sage-deep); }
+.topic-home    { --card: var(--lavender); --card-deep: var(--lavender-deep); }
+.topic-color   { --card: var(--rose);     --card-deep: var(--rose-deep); }
+.topic-family  { --card: var(--mint);     --card-deep: var(--mint-deep); }
+.topic-other   { --card: #EBDCC6;         --card-deep: #8A6F52; }

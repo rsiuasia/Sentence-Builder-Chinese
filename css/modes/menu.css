@@ -1,0 +1,35 @@
+/* start screen + main menu */
+.menu-bg { position: absolute; inset: 0; z-index: 0; }
+.menu-bg svg { width: 100%; height: 100%; display: block; }
+.start-wrap {
+  position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 46px; padding-bottom: 12vh;
+}
+.start-btn { animation: bob 2.6s ease-in-out infinite; }
+.start-mascot { position: absolute; left: 4vw; bottom: 3vh; width: min(26vw, 220px); z-index: 1; }
+.menu-mascot { position: absolute; left: 1.5vw; bottom: 1vh; width: min(17vw, 150px); z-index: 2; pointer-events: none; }
+.menu-stars { position: absolute; top: 14px; left: 16px; z-index: 3; }
+.menu-title { position: relative; z-index: 1; text-align: center; transform: scale(.78); transform-origin: top center; margin-top: -70px; }
+.mode-grid {
+  position: relative; z-index: 1; flex: 1; display: grid; gap: 2.2vw;
+  grid-template-columns: repeat(3, 1fr); align-content: end;
+  padding: 0 4vw 4vh 13vw; max-width: 1200px; width: 100%; margin: 0 auto;
+}
+.mode-card {
+  border: 2px solid rgba(91, 70, 54, .16); border-radius: 30px 26px 32px 24px / 26px 32px 24px 30px;
+  background: var(--mc); box-shadow: var(--shadow-soft), inset 0 10px 14px rgba(255,255,255,.4);
+  min-height: clamp(150px, 20vh, 220px); padding: 14px 10px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  position: relative; overflow: hidden;
+  animation: bob 4s ease-in-out infinite; animation-delay: var(--d);
+}
+.mode-card::after { content: ""; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
+.mode-card:active { transform: scale(.94, .9); }
+.mc-icon { font-size: clamp(54px, 7vw, 84px); line-height: 1; filter: drop-shadow(0 4px 2px rgba(120, 90, 60, .2)); }
+.mc-label { font-size: clamp(24px, 3vw, 36px); color: var(--ink); }
+@media (orientation: portrait) {
+  .mode-grid { grid-template-columns: repeat(2, 1fr); padding: 0 6vw 5vh 6vw; align-content: center; }
+  .menu-title { margin-top: -50px; }
+  .menu-mascot { width: 22vw; bottom: auto; top: 90px; left: 2vw; }
+}
+@media (prefers-reduced-motion: reduce) { .mode-card, .start-btn { animation: none; } }

@@ -1,0 +1,44 @@
+/* 故事白板 */
+.mode-whiteboard .screen { padding-top: 80px; }
+.wb-main { flex: 1; min-height: 0; display: flex; gap: 12px; }
+.wb-board-wrap { position: relative; flex: 1; min-width: 0; }
+.wb-board {
+  position: absolute; inset: 0; overflow-y: auto; touch-action: pan-y;
+  background: #FFFDF8; border-radius: var(--radius-l); border: 2px solid rgba(91,70,54,.14);
+  box-shadow: var(--shadow-soft); padding: 8px 18px 8px 60px;
+  background-image: linear-gradient(90deg, transparent 44px, rgba(242,169,192,.55) 44px, rgba(242,169,192,.55) 46px, transparent 46px);
+}
+.wb-line {
+  min-height: calc(var(--tile-h) + 18px); display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;
+  overflow-x: auto; overflow-y: hidden; touch-action: pan-x; padding: 6px 0;
+  border-bottom: 2px solid rgba(156, 203, 230, .55);
+}
+.wb-line .tile { flex: 0 0 auto; }
+.wb-board.snap .wb-line { overflow: visible; }
+.wb-trash {
+  position: absolute; right: 12px; bottom: 12px; width: 84px; height: 84px; border-radius: 26px;
+  display: flex; align-items: center; justify-content: center; font-size: 44px;
+  background: var(--paper-deep); border: 3px dashed rgba(91,70,54,.3); transition: transform .2s var(--squish);
+}
+.wb-trash.hot { transform: scale(1.25) rotate(-8deg); background: var(--rose); }
+.wb-tools { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+.wb-tool { flex-direction: column; gap: 2px; padding: 6px 8px; min-width: 92px; }
+.wb-tool-ic { font-size: 32px; }
+.wb-tool-tx { font-size: 18px; }
+.wb-drawer { margin-top: 10px; background: rgba(255,255,255,.5); border-radius: var(--radius-l); padding: 8px; }
+.wb-tabs { display: flex; gap: 6px; overflow-x: auto; touch-action: pan-x; padding-bottom: 6px; }
+.wb-tab { --tile-h: 52px; font-size: 22px; opacity: .65; flex: 0 0 auto; cursor: pointer; }
+.wb-tab.active { opacity: 1; transform: translateY(-4px) scale(1.06); }
+.wb-tab::before { display: none; }
+.wb-strip {
+  display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 10px 4px 12px;
+  touch-action: pan-x; -webkit-overflow-scrolling: touch; min-height: 86px; align-items: center;
+}
+.wb-strip .tile { flex: 0 0 auto; touch-action: pan-x; }
+.wb-photo { flex-direction: column; gap: 20px; }
+.wb-photo img { max-width: 92vw; max-height: 76vh; border-radius: 20px; box-shadow: var(--shadow-lift); -webkit-touch-callout: default; }
+@media (orientation: portrait) {
+  .wb-main { flex-direction: column; }
+  .wb-tools { flex-direction: row; overflow-x: auto; }
+  .wb-tool { min-width: 84px; }
+}

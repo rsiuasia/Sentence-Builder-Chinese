@@ -1,0 +1,36 @@
+/* 自由造句 */
+.fb-top { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.fb-scene {
+  width: min(520px, 62vw); height: min(25vh, 230px); border-radius: var(--radius-l); overflow: hidden;
+  border: 4px solid #fff; box-shadow: var(--shadow-soft);
+}
+.fb-scene svg { width: 100%; height: 100%; display: block; }
+.fb-change { font-size: 22px; }
+.fb-line-wrap { display: flex; gap: 12px; align-items: stretch; margin: 16px 0 12px; }
+.fb-line {
+  flex: 1; min-height: calc(var(--tile-h) + 30px); display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  padding: 12px 16px; border-radius: var(--radius-l); background: var(--white);
+  border: 3px dashed rgba(91, 70, 54, .25);
+  background-image: linear-gradient(transparent calc(100% - 18px), rgba(156, 203, 230, .45) calc(100% - 18px), rgba(156, 203, 230, .45) calc(100% - 15px), transparent calc(100% - 15px));
+}
+.fb-line-hint { font-size: 26px; opacity: .45; }
+.fb-line-btns { display: flex; flex-direction: column; gap: 10px; }
+.fb-line-btns .btn { font-size: 24px; white-space: nowrap; }
+.fb-tray {
+  flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px; border-radius: var(--radius-l); background: rgba(255,255,255,.35);
+}
+.fb-row { display: flex; align-items: center; gap: 10px; }
+.fb-row-label { min-width: 120px; justify-content: center; cursor: pointer; flex: 0 0 auto; }
+.fb-row-label::before { display: none; }
+.fb-row-tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+.fb-tray .tile { --tile-h: 62px; font-size: 28px; }
+.fb-done h2 { margin-bottom: 8px; }
+.fb-silly { font-size: 44px; margin-bottom: 8px; }
+.fb-done-stars { font-size: 50px; letter-spacing: 6px; margin-bottom: 8px; }
+.fb-saved { font-size: 24px; opacity: .75; margin-bottom: 20px; }
+.fb-done .row .btn { width: auto; height: auto; font-size: 30px; }
+@media (orientation: portrait) {
+  .fb-line-wrap { flex-direction: column; }
+  .fb-line-btns { flex-direction: row; justify-content: center; }
+}

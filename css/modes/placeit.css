@@ -1,0 +1,46 @@
+/* 寶寶區 → 🏠 放對地方 (Where Does It Go?) */
+.pi-wrap { flex: 1; display: flex; gap: 2vw; padding: 92px 2vw 2vh; min-height: 0; }
+.pi-stage { flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
+.pi-pic {
+  position: relative; aspect-ratio: 16 / 10; width: min(100cqw, 160cqh);
+  border-radius: 34px; overflow: hidden; box-shadow: var(--shadow-soft); border: 3px solid rgba(91, 70, 54, .12);
+}
+.pi-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pi-zone {
+  position: absolute; border-radius: 26px; border: 4px dashed rgba(255, 253, 248, .9);
+  background: rgba(246, 221, 139, .22); animation: pulse 2.4s ease-in-out infinite; transition: background .3s;
+}
+.pi-zone.c1 { background: rgba(156, 203, 230, .25); } .pi-zone.c2 { background: rgba(201, 184, 232, .25); }
+.pi-pic.waiting .pi-zone { background: rgba(246, 221, 139, .5); border-style: solid; }
+.pi-zone.ok { background: rgba(168, 198, 159, .6); animation: none; }
+.pi-side { display: flex; flex-direction: column; align-items: center; gap: 18px; justify-content: center; }
+.pi-tray { display: flex; flex-direction: column; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; max-height: calc(100vh - 240px); }
+.pi-obj {
+  width: clamp(92px, 13vmin, 128px); height: clamp(92px, 13vmin, 128px); border-radius: 50%;
+  background: var(--white); border: 3px solid rgba(91, 70, 54, .14); box-shadow: var(--shadow-soft);
+  display: flex; align-items: center; justify-content: center; font-size: clamp(56px, 8vmin, 78px); line-height: 1;
+  cursor: grab; touch-action: none; transition: transform .15s var(--squish);
+}
+.pi-obj img { width: 72%; height: 72%; object-fit: contain; pointer-events: none; }
+.pi-obj.selected { box-shadow: 0 0 0 8px var(--butter), var(--shadow-lift); transform: scale(1.08); }
+.pi-obj.ghost { position: fixed; z-index: 1500; pointer-events: none; transform: scale(1.12); box-shadow: var(--shadow-lift); }
+.pi-obj.placed {
+  position: absolute; transform: translate(-50%, -50%); width: 10%; height: auto; aspect-ratio: 1;
+  font-size: clamp(34px, 6cqw, 64px); background: none; border: none; box-shadow: none; pointer-events: none;
+  animation: popin .4s var(--squish); filter: drop-shadow(0 4px 2px rgba(91, 70, 54, .2));
+}
+.pi-obj.silly { animation: pisilly 1.4s ease-in-out; }
+@keyframes pisilly {
+  0% { transform: translate(-50%, -50%) scale(.6); } 20% { transform: translate(-50%, -80%) rotate(-25deg) scale(1.2); }
+  40% { transform: translate(-50%, -50%) rotate(20deg) scale(.9, 1.15); } 60% { transform: translate(-50%, -70%) rotate(-15deg); }
+  80% { transform: translate(-50%, -50%) rotate(360deg) scale(1.1); } 100% { transform: translate(-50%, -50%) rotate(360deg) scale(.4); opacity: 0; }
+}
+.pi-react { position: absolute; font-size: clamp(26px, 4cqw, 44px); transform: translate(-50%, -50%); pointer-events: none; animation: pireact 2s ease-out forwards; }
+@keyframes pireact { from { opacity: 1; transform: translate(-50%, -50%) scale(.5); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), -260%) scale(1.3); } }
+.pi-say.btn.round { width: 96px; height: 96px; font-size: 44px; }
+@media (orientation: portrait) {
+  .pi-wrap { flex-direction: column; padding-top: 100px; }
+  .pi-side { flex-direction: row; }
+  .pi-tray { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pi-zone { animation: none; } .pi-obj.silly { animation-duration: .8s; } }
