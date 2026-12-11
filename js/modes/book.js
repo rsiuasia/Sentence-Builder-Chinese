@@ -22,6 +22,7 @@
   }
 
   function list(screen) {
+    App.setBack(null);
     screen.innerHTML = '';
     screen.appendChild(h('div', { class: 'screen-title' }, '📒 我的句子本'));
     var tabs = h('div', { class: 'bk-tabs' });
@@ -98,6 +99,7 @@
     var back = h('button', { class: 'btn big', onclick: function () { list(screen); } }, '📒 回到句子本');
     screen.appendChild(wrap);
     screen.appendChild(h('div', { class: 'row bk-story-btns' }, back, read, edit));
+    App.setBack(function () { list(screen); });   // ↩️ back to the list
     App.later(function () { read.click(); }, 400);
   }
 

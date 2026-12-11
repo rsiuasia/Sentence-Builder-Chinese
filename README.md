@@ -17,11 +17,12 @@ Tap **▶️ 開始** once each time the game starts: iPadOS only lets a page sp
 | 🖼️ 看圖排句子 Picture Sentences | Put word tiles in order to describe a picture. Levels 1–5, rounds of 5, hints, more than one accepted order. |
 | ✏️ 自由造句 Free Build | Build any sentence from tray rows grouped by role. A rule-based checker gives gentle hints and 1–5 stars. Finished sentences are saved to the Sentence Book. |
 | 🎨 故事白板 Story Whiteboard | A lined board for longer stories: drawer with 8 role tabs, 🎲 ideas, undo, erase, save, and 📸 photo to share. |
-| 📚 單字卡 Word Cards | About 1,075 words in 4 levels. Each card has Chinese, English and Japanese voices, a meaning, an example and favorites. Browsing a level unlocks the next one. |
+| 📚 單字卡 Word Cards | About 1,075 words in 4 levels. Each card has Chinese, English and Japanese voices, an example sentence and favorites. Browsing a level unlocks the next one. |
 | 📒 我的句子本 Sentence Book | Saved sentences and stories, newest first. Tap one to hear it. |
 | 🧸 寶寶區 Little Kids area | For a 2–3-year-old sibling: ⚖️ 比一比 (opposites, with a ⏱️ challenge), 🏠 放對地方 (where does it go?), 📚 寶寶單字卡 (picture cards) and 👆 點點看 (tap and learn). |
 
-🏠 Home asks "要回家嗎？" with big ✅ / ❌ buttons; 🚪 Exit closes the page or shows a goodbye screen. Inside 寶寶區 both need a 2-second press, so a toddler can't leave by accident.
+Every page except the menu has a ↩️ back button (top left) that goes to the page before.
+🏠 Home asks "要回家嗎？" with big ✅ / ❌ buttons. 🚪 Exit closes the page or shows a goodbye screen; inside 寶寶區 it needs a 2-second press, so a toddler can't leave by accident.
 
 ## Parent controls (long-press for 2 seconds)
 

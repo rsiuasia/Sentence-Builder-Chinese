@@ -44,7 +44,7 @@
       grid.appendChild(c);
     });
     screen.appendChild(grid);
-    backButton(function () { App.go('baby'); });
+    backButton(null);
     Baby.langButton(screen);
   }
 
@@ -113,11 +113,8 @@
     return s.match(/(\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic}|‍⬛)*)/gu) || [];
   }
 
-  function backButton(fn) {
-    var b = h('button', { class: 'btn round baby-back', 'aria-label': '回去' }, '↩️');
-    b.onclick = function () { Sound.tap(); fn(); };
-    screen.appendChild(b);
-  }
+  // ↩️ (the app's back button) goes to fn; null = back to the 寶寶區 picker
+  function backButton(fn) { App.setBack(fn || null); }
 
   App.register('babycards', {
     baby: true,

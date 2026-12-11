@@ -4,7 +4,8 @@
 
    HomeExit.mount({
      showHome:  true,               // false on the main menu
-     longPress: false,              // true = must hold 2 s (little kids)
+     longPress: false,              // true = 🚪 must be held 2 s (little kids)
+     longPressHome: (= longPress)   // same for 🏠
      speak:     (text) => {},       // optional speech function
      stopAll:   () => {},           // stop sounds/speech/timers
      onHome:    () => {},           // go to the main menu
@@ -24,10 +25,10 @@
   }
 
   // A button that fires on tap, or after a 2-second hold with a filling ring.
-  function button(icon, label, action) {
+  function button(icon, label, action, hold) {
     var b = make('button', 'he-btn', '<span class="he-ic">' + icon + '</span><span>' + label + '</span>');
     b.setAttribute('aria-label', label);
-    if (!opts.longPress) {
+    if (!hold) {
       b.addEventListener('click', action);
       return b;
     }
@@ -82,8 +83,9 @@
       this.unmount();
       opts = o || {};
       bar = make('div', 'he-bar');
-      if (opts.showHome !== false) bar.appendChild(button('🏠', '回家', askHome));
-      bar.appendChild(button('🚪', '離開', exit));
+      var holdHome = opts.longPressHome != null ? opts.longPressHome : !!opts.longPress;
+      if (opts.showHome !== false) bar.appendChild(button('🏠', '回家', askHome, holdHome));
+      bar.appendChild(button('🚪', '離開', exit, !!opts.longPress));
       document.body.appendChild(bar);
     },
     unmount: function () { if (bar) bar.remove(); bar = null; },

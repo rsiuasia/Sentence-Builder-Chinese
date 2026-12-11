@@ -21,7 +21,6 @@
 .cd-empty { grid-column: 1 / -1; text-align: center; font-size: 28px; padding: 60px; opacity: .7; }
 .cd-sentinel { grid-column: 1 / -1; height: 20px; }
 
-.cd-back { position: absolute; top: 12px; left: 14px; font-size: 22px; z-index: 5; }
 .cd-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 22px; touch-action: pan-y; }
 .cd-card { width: min(380px, 38vw); aspect-ratio: 3 / 4; flex: 0 0 auto; }
 .cd-corner-zh { position: absolute; top: 16px; left: 22px; font-size: clamp(44px, 6vw, 72px); color: var(--card-deep); z-index: 1; line-height: 1; max-width: 70%; }
@@ -61,3 +60,5 @@
   .cd-lang { flex: 1; font-size: 24px; flex-direction: column; gap: 4px; min-height: 90px; }
   .cd-spk { margin: 0; }
 }
+
+.cd-info:empty { display: none; }

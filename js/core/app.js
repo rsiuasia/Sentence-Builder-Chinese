@@ -12,7 +12,9 @@
    automatically when the screen changes, so nothing keeps running.
    ===================================================================== */
 (function () {
-  var modes = {}, current = null, timers = [];
+  var modes = {}, current = null, currentParams = {}, timers = [];
+  // ↩️ back: a mode's own sub-page handler first (App.setBack), else the previous screen
+  var history = [], backFn = null, backBtn = null;
 
   function clearTimers() {
     timers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
@@ -28,13 +30,16 @@
     screenId: 0,
     register: function (id, m) { m.id = id; modes[id] = m; },
     mode: function (id) { return modes[id]; },
-    go: function (id, params) {
+    go: function (id, params, opt) {
       var m = modes[id];
       if (!m) return;
+      if (id === 'menu' || id === 'start') history = [];
+      else if (!(opt && opt.fromBack) && current && current.id !== id && current.id !== 'start') history.push({ id: current.id, params: currentParams });
+      backFn = null;
       stopAll();
       if (current && current.leave) { try { current.leave(); } catch (e) { console.error(e); } }
       App.screenId++;
-      current = m;
+      current = m; currentParams = params || {};
       var root = document.getElementById('app');
       root.innerHTML = '';
       document.body.className = 'mode-' + id + (m.baby ? ' baby' : '');
@@ -42,16 +47,38 @@
       root.appendChild(screen);
       HomeExit.mount({
         showHome: !m.noHome,
-        longPress: !!m.baby,
+        longPress: !!m.baby,      // 寶寶區: 🚪 needs a 2-second hold
+        longPressHome: false,     // 🏠 is a normal tap everywhere (it asks ✅/❌ first)
         speak: function (t) { Speech.sayNow(t); },
         stopAll: stopAll,
         onHome: function () { App.home(); },
         onReplay: function () { App.go('start'); }
       });
+      if (backBtn) backBtn.remove();
+      backBtn = null;
+      if (id !== 'menu' && id !== 'start') {
+        backBtn = UI.h('button', { class: 'btn round app-back', 'aria-label': '回上一頁' }, '↩️');
+        backBtn.onclick = function () { Sound.tap(); App.back(); };
+        document.body.appendChild(backBtn);
+      }
       m.enter(screen, params || {});
     },
+    // Go back one page: the mode's sub-page first, else the previous screen, else the menu.
+    back: function () {
+      if (backFn) {
+        var f = backFn; backFn = null;
+        Speech.stop(); clearTimers();
+        document.querySelectorAll('.overlay, .celebrate-layer, .hint-bubble, .mascot-peek, .mascot-cheer, .tile.ghost').forEach(function (e) { e.remove(); });
+        f();
+        return;
+      }
+      var prev = history.pop();
+      if (prev) App.go(prev.id, prev.params, { fromBack: true }); else App.home();
+    },
+    // A mode calls App.setBack(fn) when it shows a sub-page (fn shows the page before it),
+    // and App.setBack(null) on its first page.
+    setBack: function (fn) { backFn = fn || null; },
     home: function () { App.go('menu'); },
-    back: function (id, params) { App.go(id, params); },
     later: function (fn, ms) {
       var sid = App.screenId;
       var t = setTimeout(function () { if (sid === App.screenId) fn(); }, ms);

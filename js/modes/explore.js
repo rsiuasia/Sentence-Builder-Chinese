@@ -24,6 +24,7 @@
 
   /* ---------------- picture picker ---------------- */
   function picker() {
+    sid++;
     screen.innerHTML = '';
     var grid = h('div', { class: 'ex-picker' });
     var d = done();
@@ -40,7 +41,7 @@
       Sound.tap(); play(Math.floor(Math.random() * EX.pictures.length), true);
     };
     screen.appendChild(find);
-    backButton(function () { App.go('baby'); });
+    backButton(null);
     Baby.langButton(screen);
   }
 
@@ -174,11 +175,8 @@
     }
   }
 
-  function backButton(fn) {
-    var b = h('button', { class: 'btn round baby-back', 'aria-label': '回去' }, '↩️');
-    b.onclick = function () { Sound.tap(); fn(); };
-    screen.appendChild(b);
-  }
+  // ↩️ (the app's back button) goes to fn; null = back to the 寶寶區 picker
+  function backButton(fn) { App.setBack(fn || null); }
 
   App.register('explore', {
     baby: true,

@@ -269,6 +269,7 @@
 
   /* ---------------- picker: 🎈 play / ⏱️ challenge ---------------- */
   function picker() {
+    sid++;   // stops any round still running
     screen.innerHTML = '';
     var prog = Baby.progress('opposites');
     var stages = h('div', { class: 'op-stages' });
@@ -280,14 +281,11 @@
     var ch = h('button', { class: 'baby-card big', style: { '--bc': 'var(--sky)' } }, h('span', null, '⏱️'));
     ch.onclick = function () { Sound.tap(); challengePicker(); };
     screen.appendChild(h('div', { class: 'op-picker' }, h('div', { class: 'baby-grid two' }, play, ch), stages));
-    backButton(function () { App.go('baby'); });
+    backButton(null);
   }
 
-  function backButton(fn) {
-    var b = h('button', { class: 'btn round baby-back', 'aria-label': '回去' }, '↩️');
-    b.onclick = function () { Sound.tap(); fn(); };
-    screen.appendChild(b);
-  }
+  // ↩️ (the app's back button) goes to fn; null = back to the 寶寶區 picker
+  function backButton(fn) { App.setBack(fn || null); }
 
   /* ---------------- 🎈 play ---------------- */
   function startPlay() {
@@ -374,6 +372,7 @@
   function best() { return Store.get('oppBest', {}); }
 
   function challengePicker() {
+    sid++;
     screen.innerHTML = '';
     var row = h('div', { class: 'baby-grid two' });
     CONFIG.challengeDurations.forEach(function (d, i) {
@@ -391,6 +390,7 @@
   function countdown(secs) {
     var my = ++sid;
     screen.innerHTML = '';
+    backButton(challengePicker);
     var big = h('div', { class: 'op-count' });
     screen.appendChild(big);
     var steps = U().countdown, p = Promise.resolve();
@@ -419,7 +419,7 @@
     replay.onclick = function () { if (q && !over) say(L(q.pair[q.target]).ask); };
     screen.innerHTML = '';
     screen.appendChild(h('div', { class: 'op-wrap challenge' }, bar, holder, h('div', { class: 'op-bottom' }, apples, replay)));
-    backButton(function () { sid++; picker(); });
+    backButton(challengePicker);
 
     var t = App.every(function () {
       if (my !== sid) { App.clear(t); return; }
@@ -482,6 +482,7 @@
     again.onclick = function () { Sound.tap(); countdown(secs); };
     var back = h('button', { class: 'btn big' }, '↩️ 回去');
     back.onclick = function () { Sound.tap(); challengePicker(); };
+    backButton(challengePicker);
     var apples = h('div', { class: 'op-result-apples' });
     for (var i = 0; i < count; i++) apples.appendChild(h('span', { style: { animationDelay: (i * 0.08) + 's' } }, CONFIG.challengeCounterIcon));
     screen.appendChild(h('div', { class: 'op-result' },

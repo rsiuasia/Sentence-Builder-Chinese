@@ -1,7 +1,7 @@
 /* =====================================================================
    Mode 4 — 📚 單字卡 (Word Cards): the vocabulary inventory.
    Browse by role tab, topic chip and level; open a card to hear the word
-   in Chinese / English / Japanese, its meaning and an example sentence.
+   in Chinese / English / Japanese and an example sentence.
    Levels unlock by opening most cards of a level (CONFIG.cardsUnlockShare);
    a parent can long-press the level stars for 2 seconds to unlock all.
    ===================================================================== */
@@ -32,6 +32,7 @@
 
   // ---------------- browse ----------------
   function browse(screen) {
+    App.setBack(null);
     st.screen = screen;
     if (st.level > Store.vocabLevel()) st.level = 1;
     screen.innerHTML = '';
@@ -109,8 +110,7 @@
     var w = words[i], screen = st.screen;
     markOpened(w);
     screen.innerHTML = '';
-    var back = h('button', { class: 'btn cd-back', onclick: function () { browse(screen); } }, '📚 卡片');
-    screen.appendChild(back);
+    App.setBack(function () { browse(screen); });   // ↩️ back to the card list
 
     var name = WordBank.cardName(w);
     var big = h('div', { class: 'vcard cd-card ' + topicClass(w) },
@@ -133,14 +133,9 @@
       langs.appendChild(b);
     });
 
-    // meaning + example
+    // example sentence (the box stays hidden until 📝 is tapped)
     var info = h('div', { class: 'cd-info' });
-    var meaningBtn = h('button', { class: 'btn butter' }, '💡 意思');
     var exampleBtn = h('button', { class: 'btn mint' }, '📝 例句');
-    meaningBtn.onclick = function () {
-      info.innerHTML = ''; info.appendChild(h('p', { class: 'cd-meaning' }, w.meaning));
-      Speech.sayNow(w.meaning.replace('：', '，'));
-    };
     exampleBtn.onclick = function () { showExample(w, info); };
 
     var f = favs();
@@ -161,7 +156,7 @@
     var next = h('button', { class: 'btn round cd-arrow', 'aria-label': '下一張', onclick: function () { go(1); } }, '▶');
     function go(d) { var j = (i + d + words.length) % words.length; Sound.whoosh(); openCard(words, j); }
 
-    var side = h('div', { class: 'cd-side' }, langs, h('div', { class: 'row cd-actions' }, meaningBtn, exampleBtn, favBtn, useBtn), info);
+    var side = h('div', { class: 'cd-side' }, langs, h('div', { class: 'row cd-actions' }, exampleBtn, favBtn, useBtn), info);
     var stage = h('div', { class: 'cd-stage' }, prev, big, side, next);
     UI.swipe(stage, function () { go(1); }, function () { go(-1); });
     screen.appendChild(stage);

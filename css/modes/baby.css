@@ -19,7 +19,6 @@ body.baby .screen { background: radial-gradient(ellipse at 50% 120%, #E6F0DD 0%,
 .baby-card > span { font-size: clamp(90px, 15vmin, 150px); line-height: 1; filter: drop-shadow(0 6px 3px rgba(120, 90, 60, .2)); }
 .baby-card small { font-size: 30px; margin-top: 8px; }
 .btn.parent-btn.baby-lang { position: absolute; left: 14px; bottom: 14px; right: auto; width: auto; z-index: 5; }
-.baby-back { position: absolute; top: 12px; left: 14px; z-index: 50; width: 72px; height: 72px; font-size: 34px; }
 .baby-celebrate { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
 .baby-celebrate-m { width: min(40vmin, 300px); animation: hop 1s var(--squish) 2; }
 .baby-again { width: 150px; height: 150px; border-radius: 50%; padding: 0; font-size: 70px; }

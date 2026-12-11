@@ -22,6 +22,7 @@
 
   // ---------------- level picker ----------------
   function picker(screen) {
+    App.setBack(null);
     screen.innerHTML = '';
     screen.appendChild(h('div', { class: 'screen-title' }, '🖼️ 看圖排句子'));
     var p = prog();
@@ -43,6 +44,7 @@
 
   // ---------------- round ----------------
   function startRound(screen, lv) {
+    App.setBack(function () { picker(screen); });   // ↩️ back to the level list
     var L = SENTENCES.levels[lv];
     var pool = UI.shuffle(L.sentences.filter(function (s) {
       return s.orders[0].every(function (t) { return WordBank.unlocked(WordBank.find(t)); });
